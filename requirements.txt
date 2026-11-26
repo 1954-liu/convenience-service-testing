@@ -1,0 +1,8 @@
+# 便民服务系统依赖（实验一基线，随实验递增）
+Flask>=3.0,<4
+Flask-SQLAlchemy>=3.1,<4
+Flask-Login>=0.6,<1
+Flask-WTF>=1.2,<2
+email-validator>=2.0
+pytest>=8.0
+python-dotenv>=1.0

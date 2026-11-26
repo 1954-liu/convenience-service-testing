@@ -1,0 +1,55 @@
+"""应用配置。
+
+对应三个环境：开发 development / 测试 testing / 生产 production。
+测试环境使用独立的内存 SQLite，与开发/生产数据隔离（见质量保证与测试实验要求）。
+"""
+import os
+
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+
+
+class BaseConfig:
+    """公共配置。"""
+
+    # 会话签名密钥：生产环境务必通过环境变量覆盖
+    SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-key-change-in-production")
+
+    # 数据库：默认 SQLite，后续实验可切换 MySQL 8.0（SQLAlchemy 连接串）
+    SQLALCHEMY_DATABASE_URI = os.environ.get(
+        "DATABASE_URL",
+        "sqlite:///" + os.path.join(BASE_DIR, "convenience.db"),
+    )
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+
+class DevelopmentConfig(BaseConfig):
+    """开发环境。"""
+
+    DEBUG = True
+    TESTING = False
+
+
+class TestingConfig(BaseConfig):
+    """测试环境：内存数据库 + 关闭 CSRF（仅用于功能/单元测试）。
+
+    注意：安全性测试时应单独开启 CSRF（见测试实验四），此处关闭仅服务自动化用例。
+    """
+
+    TESTING = True
+    DEBUG = False
+    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    WTF_CSRF_ENABLED = False
+
+
+class ProductionConfig(BaseConfig):
+    """生产环境。"""
+
+    DEBUG = False
+    TESTING = False
+
+
+config_map = {
+    "development": DevelopmentConfig,
+    "testing": TestingConfig,
+    "production": ProductionConfig,
+}
