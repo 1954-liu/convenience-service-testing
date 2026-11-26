@@ -1,0 +1,193 @@
+{
+  "functional": [
+    {
+      "name": "浏览服务列表",
+      "ok": true,
+      "detail": "200，含服务卡片"
+    },
+    {
+      "name": "注册新用户",
+      "ok": true,
+      "detail": "302 → /auth/login"
+    },
+    {
+      "name": "登录",
+      "ok": true,
+      "detail": "302"
+    },
+    {
+      "name": "搜索并进入服务",
+      "ok": true,
+      "detail": "200，service_id=1"
+    },
+    {
+      "name": "提交预约",
+      "ok": true,
+      "detail": "302"
+    },
+    {
+      "name": "我的预约可见",
+      "ok": true,
+      "detail": "200，状态待确认"
+    },
+    {
+      "name": "后台查看预约",
+      "ok": true,
+      "detail": "200，显示预约人"
+    },
+    {
+      "name": "后台确认预约",
+      "ok": true,
+      "detail": "302"
+    },
+    {
+      "name": "完成预约后提交评价",
+      "ok": true,
+      "detail": "302"
+    },
+    {
+      "name": "评价回显在服务详情",
+      "ok": true,
+      "detail": "200"
+    }
+  ],
+  "performance": [
+    {
+      "concurrency": 50,
+      "requests": 150,
+      "avg_ms": 179.5,
+      "p90_ms": 225.5,
+      "max_ms": 240.1,
+      "throughput": 213.8,
+      "error_rate": 0.0,
+      "scenario": "服务列表查询 @ 50 并发"
+    },
+    {
+      "concurrency": 100,
+      "requests": 300,
+      "avg_ms": 329.0,
+      "p90_ms": 435.1,
+      "max_ms": 461.7,
+      "throughput": 209.4,
+      "error_rate": 0.0,
+      "scenario": "服务列表查询 @ 100 并发"
+    },
+    {
+      "concurrency": 200,
+      "requests": 600,
+      "avg_ms": 567.8,
+      "p90_ms": 1102.2,
+      "max_ms": 1812.6,
+      "throughput": 211.0,
+      "error_rate": 0.0,
+      "scenario": "服务列表查询 @ 200 并发"
+    },
+    {
+      "concurrency": 50,
+      "requests": 150,
+      "avg_ms": 222.7,
+      "p90_ms": 286.5,
+      "max_ms": 309.7,
+      "throughput": 166.8,
+      "error_rate": 0.0,
+      "scenario": "服务详情查询 @ 50 并发"
+    }
+  ],
+  "compatibility": [
+    {
+      "browser": "Chrome",
+      "status": 200,
+      "checks": {
+        "status_200": true,
+        "viewport_meta": true,
+        "responsive_grid": true,
+        "bootstrap": true
+      },
+      "server_side_identical": true
+    },
+    {
+      "browser": "Edge",
+      "status": 200,
+      "checks": {
+        "status_200": true,
+        "viewport_meta": true,
+        "responsive_grid": true,
+        "bootstrap": true
+      },
+      "server_side_identical": true
+    },
+    {
+      "browser": "Firefox",
+      "status": 200,
+      "checks": {
+        "status_200": true,
+        "viewport_meta": true,
+        "responsive_grid": true,
+        "bootstrap": true
+      },
+      "server_side_identical": true
+    },
+    {
+      "browser": "Mobile(375x667)",
+      "status": 200,
+      "checks": {
+        "status_200": true,
+        "viewport_meta": true,
+        "responsive_grid": true,
+        "bootstrap": true
+      },
+      "server_side_identical": true
+    }
+  ],
+  "security": [
+    {
+      "id": "SEC-01",
+      "name": "登录框 SQL 注入",
+      "expected": "认证失败，不绕过",
+      "actual": "200，提示=True",
+      "ok": true
+    },
+    {
+      "id": "SEC-02",
+      "name": "搜索关键词 SQL 注入",
+      "expected": "200 且无数据库异常",
+      "actual": "200",
+      "ok": true
+    },
+    {
+      "id": "SEC-03",
+      "name": "评价内容 XSS",
+      "expected": "脚本被转义，页面不执行",
+      "actual": "转义=True，原样输出=False",
+      "ok": true
+    },
+    {
+      "id": "SEC-04",
+      "name": "CSRF 校验",
+      "expected": "缺少 token 被拒绝（400）",
+      "actual": "400",
+      "ok": true
+    },
+    {
+      "id": "SEC-05",
+      "name": "越权取消他人预约",
+      "expected": "404 拒绝",
+      "actual": "404",
+      "ok": true
+    },
+    {
+      "id": "SEC-06",
+      "name": "普通用户访问后台",
+      "expected": "403 拒绝",
+      "actual": "403",
+      "ok": true
+    },
+    {
+      "id": "SEC-07",
+      "name": "会话 Cookie 属性",
+      "expected": "HttpOnly=True；会话型 Cookie（无 Expires）",
+      "actual": "Set-Cookie=session=.eJwljjkOwzAMwP7iuYNs-ZDymUDWgXZ1mqno32ugCyeC4Cedsfx6puO9bn-k82XpSEO0txw0NPMoFQrbyI65tSLMMjyiNkEQMvNcJhrolm12rKC",
+      "ok": true
+    }
+  ]
+}

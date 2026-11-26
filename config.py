@@ -32,19 +32,25 @@ class DevelopmentConfig(BaseConfig):
 
 
 class TestingConfig(BaseConfig):
-    """测试环境：内存数据库 + 关闭 CSRF（仅用于功能/单元测试）。
+    """测试环境：默认内存数据库 + 关闭 CSRF（仅用于功能/单元测试）。
 
+    可通过环境变量 TEST_DATABASE_URL 指定文件数据库（性能/并发测试需要多连接）：
+        TEST_DATABASE_URL=sqlite:///perf.db
     注意：安全性测试时应单独开启 CSRF（见测试实验四），此处关闭仅服务自动化用例。
     """
 
     TESTING = True
     DEBUG = False
-    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
-    # 内存库必须复用同一连接，否则每个连接都是一个独立空库
-    SQLALCHEMY_ENGINE_OPTIONS = {
-        "poolclass": StaticPool,
-        "connect_args": {"check_same_thread": False},
-    }
+
+    _TEST_URI = os.environ.get("TEST_DATABASE_URL", "sqlite:///:memory:")
+    SQLALCHEMY_DATABASE_URI = _TEST_URI
+    # 内存库必须复用同一连接（否则每个连接都是独立空库）；
+    # 文件库则使用默认连接池，让并发测试的每个线程拿到独立连接。
+    SQLALCHEMY_ENGINE_OPTIONS = (
+        {"poolclass": StaticPool, "connect_args": {"check_same_thread": False}}
+        if _TEST_URI == "sqlite:///:memory:"
+        else {"connect_args": {"check_same_thread": False}}
+    )
     WTF_CSRF_ENABLED = False
 
 

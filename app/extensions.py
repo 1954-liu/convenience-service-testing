@@ -27,4 +27,5 @@ def _enable_sqlite_foreign_keys(dbapi_connection, connection_record):
         return
     cursor = dbapi_connection.cursor()
     cursor.execute("PRAGMA foreign_keys=ON")
+    cursor.execute("PRAGMA journal_mode=WAL")   # 文件库开启 WAL，提升并发读性能
     cursor.close()
