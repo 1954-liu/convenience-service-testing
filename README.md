@@ -129,5 +129,5 @@ convenience-service/
 - 黑盒功能用例：27/27 通过
 - 系统测试：功能 10/10；性能 200 并发平均 6.63 ms、错误率 0%（Locust）；兼容 Chrome+Edge+Firefox 9/9（Selenium + Playwright）；安全 7/7
 - 缺陷：3 个，全部关闭（自建 Gitea issue #1~#3，走完 confirmed→fixed→verified→closed）
-- 实验报告：10 份（`reports/构造/` 5 份、`reports/测试/` 5 份）
+- 实验报告：10 份（`reports/软件构造实验报告/` 5 份、`reports/软件质量保证与测试实验报告/` 5 份）
 

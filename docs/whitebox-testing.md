@@ -101,7 +101,7 @@
 ## 6. 覆盖率统计
 
 执行：`pytest tests/ -q --cov=app --cov-branch --cov-report=term-missing`，
-完整输出见 `reports/测试/coverage-report.txt`。
+完整输出见 `reports/测试证据/coverage-report.txt`。
 
 | 模块 | 语句数 | 未覆盖 | 分支数 | 分支未完全覆盖 | 覆盖率 |
 |---|---|---|---|---|---|

@@ -11,7 +11,7 @@
 >
 > 缺陷编号 ↔ issue 编号：**BUG-01 → #1、BUG-02 → #2、BUG-03 → #3**，全部走完
 > `新建 → confirmed → fixed → verified → closed` 生命周期，每个状态迁移都有评论记录与标签。
-> 证据：`reports/测试/issues/`（issue JSON 快照、映射表、页面截图）。
+> 证据：`reports/测试证据/issues/`（issue JSON 快照、映射表、页面截图）。
 
 ## 1. 缺陷字段定义
 
@@ -117,7 +117,7 @@
 标签体系：`severity/{blocker,critical,major,minor}`、`priority/{P0..P3}`、`module/{services,admin,appointments}`、
 `status/{confirmed,fixed,verified}`、`type/interface`。
 
-证据文件（`reports/测试/issues/`）：
+证据文件（`reports/测试证据/issues/`）：
 
 - `gitea-issues.json`：API 拉取的 issue 全量快照（状态、标签、评论数）
 - `README.md`：BUG 编号 ↔ issue 编号映射

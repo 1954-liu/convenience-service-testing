@@ -161,7 +161,7 @@ python tools/run_functional_tests.py                  # 黑盒功能测试（真
 | 集成测试 | `tests/integration/` | 仓储 CRUD、预约服务、评价服务、UI 流程、SQL 实现替换（93 条） |
 | 冒烟测试 | `tests/test_smoke.py` | 首页与健康检查（2 条） |
 | 黑盒功能测试脚本 | `tools/run_functional_tests.py` | 27 条用例，真实 HTTP 执行 |
-| 覆盖率 | `reports/测试/coverage-report.txt` | 全项目 86%，核心业务 91%–100% |
+| 覆盖率 | `reports/测试证据/coverage-report.txt` | 全项目 86%，核心业务 91%–100% |
 
 ## 8. 交付清单
 
@@ -176,7 +176,7 @@ python tools/run_functional_tests.py                  # 黑盒功能测试（真
 | 项目文档 | 模块设计与耦合分析、领域模型与表结构 | `docs/module-design.md`、`docs/domain-model.md` |
 | 项目文档 | 交互设计、黑盒/白盒测试说明 | `docs/ui-design.md`、`docs/blackbox-testing.md`、`docs/whitebox-testing.md` |
 | 测试资产 | 自动化测试与功能测试脚本 | `tests/`、`tools/` |
-| 实验报告 | 十份实验报告 | `reports/构造/`、`reports/测试/` |
+| 实验报告 | 十份实验报告 | `reports/软件构造实验报告/`、`reports/测试证据/` |
 | 版本管理 | Git 仓库与实验标签 | `.git`，标签 `lab01`~`lab10` |
 
 ## 9. Git 历史与标签

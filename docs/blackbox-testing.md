@@ -57,7 +57,7 @@
 
 ## 6. 用例执行结果
 
-执行时间：2026-11-26　执行脚本：`tools/run_functional_tests.py`　结果文件：`reports/测试/functional-results.json`
+执行时间：2026-11-26　执行脚本：`tools/run_functional_tests.py`　结果文件：`reports/测试证据/functional-results.json`
 
 | 编号 | 模块 | 前置条件 | 测试操作 | 预期结果 | 实际结果 | 结论 |
 | --- | --- | --- | --- | --- | --- | --- |
