@@ -29,6 +29,10 @@ def create_app(config_name="development"):
     login_manager.init_app(app)
     csrf.init_app(app)
 
+    # 注册数据模型（实验三）：确保 db.metadata 包含全部表定义，
+    # 使 db.create_all()、CLI 建表命令与测试建表都能生效。
+    from app import models  # noqa: F401
+
     # Flask-Login 基础配置（实验四实现登录时使用）
     login_manager.login_view = "auth.login"
     login_manager.login_message = "请先登录后再访问该页面。"
@@ -54,5 +58,11 @@ def create_app(config_name="development"):
     # from app.blueprints.admin import admin_bp
     # app.register_blueprint(auth_bp, url_prefix="/auth")
     # ...
+
+    @app.cli.command("init-db")
+    def init_db_command():
+        """创建全部数据库表：flask --app run.py init-db"""
+        db.create_all()
+        print("数据库表已创建。")
 
     return app

@@ -5,6 +5,8 @@
 """
 import os
 
+from sqlalchemy.pool import StaticPool
+
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
 
@@ -38,6 +40,11 @@ class TestingConfig(BaseConfig):
     TESTING = True
     DEBUG = False
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    # 内存库必须复用同一连接，否则每个连接都是一个独立空库
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        "poolclass": StaticPool,
+        "connect_args": {"check_same_thread": False},
+    }
     WTF_CSRF_ENABLED = False
 
 
