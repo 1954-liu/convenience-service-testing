@@ -20,3 +20,6 @@ venv/
 # 系统
 .DS_Store
 Thumbs.db
+
+# 实验报告（提交物，二进制文件不入库）
+reports/**/*.docx
