@@ -101,6 +101,17 @@ def test_email_too_long_rejected():
     assert_field_error("email", validate_email, "a" * 120 + "@example.com", "过长")
 
 
+@pytest.mark.parametrize("length, accepted", [(108, True), (109, False)])
+def test_email_length_boundary(length, accepted):
+    """邮箱长度边界：120 字符（108 + 12）有效，121 字符无效。"""
+    value = "a" * length + "@example.com"
+    assert len(value) == length + 12
+    if accepted:
+        assert validate_email(value) == value
+    else:
+        assert_field_error("email", validate_email, value, "过长")
+
+
 # ---------------- 手机号：TC-PH-01 ~ TC-PH-06 ----------------
 
 def test_phone_accepts_valid():
