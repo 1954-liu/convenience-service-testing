@@ -29,11 +29,16 @@ python -m venv .venv
 # 2. 安装依赖
 pip install -r requirements.txt
 
-# 3. 启动开发服务器
+# 3. 初始化数据库并写入演示数据
+flask --app run.py init-db
+flask --app run.py seed-db
+
+# 4. 启动开发服务器
 python run.py
 # 浏览器访问 http://127.0.0.1:5000
+# 演示账号：管理员 admin / admin123
 
-# 4. 运行测试
+# 5. 运行测试
 python -m pytest -q
 ```
 
@@ -74,7 +79,7 @@ convenience-service/
 | 构造实验二 | 模块化软件构造 | ✅ 已完成（tag `lab02`） |
 | 构造实验三 | 面向对象与数据处理 | ✅ 已完成（tag `lab03`） |
 | 构造实验四 | 用户交互的软件构造 | ✅ 已完成（tag `lab04`） |
-| 构造实验五 | 软件重构与交付 | ⬜ 待开始 |
+| 构造实验五 | 软件重构与交付 | ✅ 已完成（tag `lab07`） |
 | 测试实验一 | 黑盒测试与功能测试 | ✅ 已完成（tag `lab05`） |
 | 测试实验二 | 白盒测试与单元测试 | ✅ 已完成（tag `lab06`） |
 | 测试实验三 | 集成测试 | ⬜ 待开始 |

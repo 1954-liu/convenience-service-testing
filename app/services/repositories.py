@@ -59,6 +59,7 @@ class AppointmentRecord:
     id: Optional[int] = None
     slot_end: Optional[datetime] = None
     service_name: str = ""
+    user_name: str = ""
     created_at: datetime = field(default_factory=datetime.now)
 
 

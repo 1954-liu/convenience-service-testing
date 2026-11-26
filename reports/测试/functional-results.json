@@ -1,6 +1,6 @@
 {
   "total": 27,
-  "passed": 25,
+  "passed": 27,
   "results": [
     {
       "id": "TC-REG-01",
@@ -128,8 +128,8 @@
       "precondition": "无",
       "action": "关键词长度 51（边界上界+1）",
       "expected": "200 提示「不能超过 50 个字符」，并保留用户输入便于修改",
-      "actual": "200，提示存在=True，输入被保留=False",
-      "ok": false,
+      "actual": "200，提示存在=True，输入被保留=True",
+      "ok": true,
       "note": "缺陷 BUG-01：超长关键词提示后输入框被清空，用户需重新输入"
     },
     {
@@ -268,8 +268,8 @@
       "precondition": "管理员已登录",
       "action": "查看预约管理列表",
       "expected": "列表应显示预约人用户名，而非数字 ID",
-      "actual": "200，仅显示数字 ID=True",
-      "ok": false,
+      "actual": "200，仅显示数字 ID=False",
+      "ok": true,
       "note": "缺陷 BUG-02：预约管理列表用户列只显示 user_id"
     }
   ]

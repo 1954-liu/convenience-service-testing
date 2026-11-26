@@ -17,7 +17,7 @@
       {% for item in appointments %}
       <tr>
         <td>{{ item.id }}</td>
-        <td>{{ item.user_id }}</td>
+        <td>{{ item.user_name or item.user_id }}</td>
         <td>{{ item.service_name }}</td>
         <td>{{ item.slot_start.strftime('%Y-%m-%d %H:%M') }}</td>
         <td>{{ status_badge(item.status) }}</td>

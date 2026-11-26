@@ -1,7 +1,6 @@
 """后台管理模块蓝图：服务管理、用户管理、预约管理。
 
-对应构造实验四要求 1（管理员角色与操作流程）；
-测试实验一的黑盒用例、测试实验四的端到端用例都会覆盖这里。
+路由只做协议层转换；仓储与服务的创建统一走 services.factory（实验五重构）。
 """
 from flask import Blueprint, abort, flash, redirect, render_template, url_for
 
@@ -10,27 +9,24 @@ from app.extensions import db
 from app.forms import ServiceForm
 from app.services.appointment_service import AppointmentService
 from app.services.errors import ServiceError
-from app.services.repositories import ServiceRecord
-from app.services.sql_repositories import (
-    SqlAlchemyAppointmentRepository,
-    SqlAlchemyServiceRepository,
-    SqlAlchemyUserRepository,
+from app.services.factory import (
+    appointment_repository,
+    appointment_service,
+    service_repository,
+    user_repository,
+    user_service,
 )
-from app.services.user_service import UserService
+from app.services.repositories import ServiceRecord
 
 admin_bp = Blueprint("admin", __name__)
-
-
-def _appointment_service():
-    return AppointmentService(SqlAlchemyAppointmentRepository(), SqlAlchemyServiceRepository())
 
 
 @admin_bp.route("/")
 @admin_required
 def index():
-    users = SqlAlchemyUserRepository().list_all()
-    services = SqlAlchemyServiceRepository().list_all()
-    appointments = SqlAlchemyAppointmentRepository().list_all()
+    users = user_repository().list_all()
+    services = service_repository().list_all()
+    appointments = appointment_repository().list_all()
     stats = {
         "users": len(users),
         "services": len(services),
@@ -43,7 +39,7 @@ def index():
 @admin_bp.route("/services", methods=["GET", "POST"])
 @admin_required
 def services():
-    repo = SqlAlchemyServiceRepository()
+    repo = service_repository()
     form = ServiceForm()
     if form.validate_on_submit():
         try:
@@ -69,13 +65,13 @@ def services():
 @admin_bp.route("/users")
 @admin_required
 def users():
-    return render_template("admin/users.html", users=SqlAlchemyUserRepository().list_all())
+    return render_template("admin/users.html", users=user_repository().list_all())
 
 
 @admin_bp.route("/users/<int:user_id>/toggle", methods=["POST"])
 @admin_required
 def toggle_user(user_id):
-    service = UserService(SqlAlchemyUserRepository())
+    service = user_service()
     account = service.get(user_id)
     if account is None:
         abort(404)
@@ -87,15 +83,13 @@ def toggle_user(user_id):
 @admin_bp.route("/appointments")
 @admin_required
 def appointments():
-    return render_template(
-        "admin/appointments.html", appointments=SqlAlchemyAppointmentRepository().list_all()
-    )
+    return render_template("admin/appointments.html", appointments=appointment_repository().list_all())
 
 
 @admin_bp.route("/appointments/<int:appointment_id>/<action>", methods=["POST"])
 @admin_required
 def transition(appointment_id, action):
-    service = _appointment_service()
+    service = appointment_service()
     handlers = {"confirm": service.confirm, "cancel": service.cancel, "complete": service.complete}
     handler = handlers.get(action)
     if handler is None:

@@ -9,14 +9,13 @@ from app.auth_user import LoginUser
 from app.blueprints.helpers import handle_service_error
 from app.forms import LoginForm, ProfileForm, RegisterForm
 from app.services.errors import ServiceError
-from app.services.sql_repositories import SqlAlchemyUserRepository
-from app.services.user_service import UserService
+from app.services.factory import user_service
 
 auth_bp = Blueprint("auth", __name__)
 
 
 def _service():
-    return UserService(SqlAlchemyUserRepository())
+    return user_service()
 
 
 @auth_bp.route("/register", methods=["GET", "POST"])

@@ -67,6 +67,7 @@ def _to_appointment(row):
         id=row.id,
         slot_end=row.slot_end,
         service_name=row.service.name if row.service is not None else "",
+        user_name=row.user.username if row.user is not None else "",
         created_at=row.created_at,
     )
 

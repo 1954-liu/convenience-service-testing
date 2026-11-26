@@ -1,30 +1,23 @@
 """在线预约模块蓝图：我的预约、创建预约、取消预约。
 
-对应构造实验四要求 3（在线预约页面）、4（表单校验与错误提示）、5（登录态访问控制）。
+路由只负责取参数、调服务、把业务异常翻译成提示；业务规则在 AppointmentService。
+依赖通过 services.factory 获取，避免直接实例化仓储（实验五重构）。
 """
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
 from app.blueprints.helpers import handle_service_error
 from app.forms import AppointmentForm
-from app.services.appointment_service import AppointmentService
 from app.services.errors import ServiceError
-from app.services.sql_repositories import (
-    SqlAlchemyAppointmentRepository,
-    SqlAlchemyServiceRepository,
-)
+from app.services.factory import appointment_repository, appointment_service, service_repository
 
 appointments_bp = Blueprint("appointments", __name__)
-
-
-def _service():
-    return AppointmentService(SqlAlchemyAppointmentRepository(), SqlAlchemyServiceRepository())
 
 
 @appointments_bp.route("/")
 @login_required
 def index():
-    records = _service().list_by_user(current_user.id)
+    records = appointment_service().list_by_user(current_user.id)
     return render_template("appointments/index.html", appointments=records)
 
 
@@ -32,7 +25,7 @@ def index():
 @login_required
 def create():
     form = AppointmentForm()
-    services = SqlAlchemyServiceRepository().search("")
+    services = service_repository().search("")
     form.service_id.choices = [(item.id, item.name) for item in services]
 
     if request.method == "GET":
@@ -42,7 +35,7 @@ def create():
 
     if form.validate_on_submit():
         try:
-            _service().create(
+            appointment_service().create(
                 current_user.id,
                 form.service_id.data,
                 form.slot_start.data,
@@ -59,11 +52,11 @@ def create():
 @appointments_bp.route("/<int:appointment_id>/cancel", methods=["POST"])
 @login_required
 def cancel(appointment_id):
-    record = SqlAlchemyAppointmentRepository().get(appointment_id)
+    record = appointment_repository().get(appointment_id)
     if record is None or record.user_id != current_user.id:
         abort(404)
     try:
-        _service().cancel(appointment_id)
+        appointment_service().cancel(appointment_id)
     except ServiceError as exc:
         flash(exc.message, "danger")
     else:
