@@ -1,0 +1,276 @@
+{
+  "total": 27,
+  "passed": 25,
+  "results": [
+    {
+      "id": "TC-REG-01",
+      "module": "注册",
+      "precondition": "用户名未占用",
+      "action": "POST /auth/register（合法数据）",
+      "expected": "302 跳转登录页，数据库新增用户",
+      "actual": "302 → /auth/login，数据库写入=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-REG-02",
+      "module": "注册",
+      "precondition": "无",
+      "action": "用户名长度 2（边界下界-1）",
+      "expected": "页面提示「用户名长度不能少于 3 个字符」",
+      "actual": "200，提示存在=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-REG-03",
+      "module": "注册",
+      "precondition": "无",
+      "action": "密码纯字母 abcdef",
+      "expected": "页面提示「密码必须包含数字」",
+      "actual": "200，提示存在=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-REG-04",
+      "module": "注册",
+      "precondition": "无",
+      "action": "邮箱缺少 @",
+      "expected": "页面提示「邮箱格式不正确」",
+      "actual": "200，提示存在=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-REG-05",
+      "module": "注册",
+      "precondition": "无",
+      "action": "手机号 10 位（边界 11-1）",
+      "expected": "页面提示「手机号格式不正确」",
+      "actual": "200，提示存在=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-REG-06",
+      "module": "注册",
+      "precondition": "用户名 tester 已存在",
+      "action": "使用已占用用户名注册",
+      "expected": "页面提示「用户名已被注册」",
+      "actual": "200，提示存在=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-LOGIN-01",
+      "module": "登录",
+      "precondition": "账号 tester 已注册",
+      "action": "正确用户名 + 正确密码",
+      "expected": "302 跳转首页，会话建立",
+      "actual": "302 → /，会话有效=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-LOGIN-02",
+      "module": "登录",
+      "precondition": "账号 tester 已注册",
+      "action": "正确用户名 + 错误密码",
+      "expected": "页面提示「用户名或密码错误」",
+      "actual": "200，提示存在=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-LOGIN-03",
+      "module": "登录",
+      "precondition": "无",
+      "action": "未注册用户名",
+      "expected": "页面提示「用户名或密码错误」（不泄露用户是否存在）",
+      "actual": "200，提示存在=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-QUERY-01",
+      "module": "服务查询",
+      "precondition": "系统有 6 个已上架服务",
+      "action": "关键词为空",
+      "expected": "200 返回全部服务",
+      "actual": "200，服务卡片数=6",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-QUERY-02",
+      "module": "服务查询",
+      "precondition": "存在「身份证办理」",
+      "action": "关键词长度 1",
+      "expected": "返回匹配服务",
+      "actual": "200，命中=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-QUERY-03",
+      "module": "服务查询",
+      "precondition": "无",
+      "action": "关键词长度 50（边界上界）",
+      "expected": "200 且提示未找到（无匹配）",
+      "actual": "200，未找到提示=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-QUERY-04",
+      "module": "服务查询",
+      "precondition": "无",
+      "action": "关键词长度 51（边界上界+1）",
+      "expected": "200 提示「不能超过 50 个字符」，并保留用户输入便于修改",
+      "actual": "200，提示存在=True，输入被保留=False",
+      "ok": false,
+      "note": "缺陷 BUG-01：超长关键词提示后输入框被清空，用户需重新输入"
+    },
+    {
+      "id": "TC-QUERY-05",
+      "module": "服务查询",
+      "precondition": "无",
+      "action": "关键词为特殊字符",
+      "expected": "200 且提示未找到",
+      "actual": "200，未找到提示=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-QUERY-06",
+      "module": "服务查询",
+      "precondition": "无",
+      "action": "关键词无任何匹配",
+      "expected": "200 且提示未找到",
+      "actual": "200，未找到提示=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-APPT-01",
+      "module": "在线预约",
+      "precondition": "未登录",
+      "action": "访问 /appointments/",
+      "expected": "302 跳转登录页并携带 next",
+      "actual": "302 → /auth/login?next=%2Fappointments%2F",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-APPT-02",
+      "module": "在线预约",
+      "precondition": "未登录",
+      "action": "访问 /appointments/new",
+      "expected": "302 跳转登录页",
+      "actual": "302 → /auth/login?next=%2Fappointments%2Fnew",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-APPT-03",
+      "module": "在线预约",
+      "precondition": "已登录",
+      "action": "选择服务与未来时段提交",
+      "expected": "302 跳转我的预约，数据库新增 1 条 pending 记录",
+      "actual": "302 → /appointments/，记录数 0→1",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-APPT-04",
+      "module": "在线预约",
+      "precondition": "已登录",
+      "action": "未选择服务项目直接提交",
+      "expected": "200 停留页面并给出表单错误",
+      "actual": "200，出现表单错误=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-APPT-05",
+      "module": "在线预约",
+      "precondition": "限量服务每时段容量 1",
+      "action": "两个用户预约同一时段",
+      "expected": "第二次预约被拒绝并提示「该时段已满」",
+      "actual": "第一次=302，第二次=200，提示存在=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-APPT-06",
+      "module": "在线预约",
+      "precondition": "已登录",
+      "action": "预约时间早于当前",
+      "expected": "200 提示「预约时段必须晚于当前时间」",
+      "actual": "200，提示存在=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-REVIEW-01",
+      "module": "评价",
+      "precondition": "预约状态为待确认",
+      "action": "对未完成预约提交评价",
+      "expected": "拒绝评价并提示「只有已完成的预约才能评价」",
+      "actual": "200，提示存在=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-ADMIN-01",
+      "module": "后台管理",
+      "precondition": "未登录",
+      "action": "访问 /admin/",
+      "expected": "302 跳转登录页",
+      "actual": "302 → /auth/login?next=%2Fadmin%2F",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-ADMIN-02",
+      "module": "后台管理",
+      "precondition": "普通用户已登录",
+      "action": "访问 /admin/",
+      "expected": "403 禁止访问",
+      "actual": "403",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-ADMIN-03",
+      "module": "后台管理",
+      "precondition": "管理员已登录",
+      "action": "访问后台首页",
+      "expected": "200 展示统计信息",
+      "actual": "200，含统计=True",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-ADMIN-04",
+      "module": "后台管理",
+      "precondition": "预约状态待确认",
+      "action": "管理员点击「确认」",
+      "expected": "302 返回列表，状态更新为 confirmed",
+      "actual": "302，数据库状态=confirmed",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "id": "TC-ADMIN-05",
+      "module": "后台管理",
+      "precondition": "管理员已登录",
+      "action": "查看预约管理列表",
+      "expected": "列表应显示预约人用户名，而非数字 ID",
+      "actual": "200，仅显示数字 ID=True",
+      "ok": false,
+      "note": "缺陷 BUG-02：预约管理列表用户列只显示 user_id"
+    }
+  ]
+}
