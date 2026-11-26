@@ -1,0 +1,53 @@
+........................................................................ [ 48%]
+........................................................................ [ 96%]
+.....                                                                    [100%]
+============================== warnings summary ===============================
+tests/integration/test_ui_flows.py::test_review_submission_flow
+  D:\уе╨И\convenience-service\.venv\Lib\site-packages\wtforms\fields\choices.py:624: DeprecationWarning: Passing SelectField choices as tuples is deprecated and will be removed in wtforms 3.4. Please use SelectChoice instead.
+    super().__init__(label, validators, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.14-final-0 _______________
+
+Name                                      Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------
+app\__init__.py                              51     15      2      0    68%   46-56, 85-86, 91-94
+app\auth_user.py                             14      2      0      0    86%   23, 26
+app\blueprints\__init__.py                    0      0      0      0   100%
+app\blueprints\admin\__init__.py              2      0      0      0   100%
+app\blueprints\admin\routes.py               66     23      6      1    61%   46-66, 72, 78-84, 90, 102, 105-106
+app\blueprints\appointments\__init__.py       2      0      0      0   100%
+app\blueprints\appointments\routes.py        45      5      8      2    83%   39-41, 43->56, 67-68
+app\blueprints\auth\__init__.py               2      0      0      0   100%
+app\blueprints\auth\routes.py                61     15     16      5    69%   25, 27->43, 49, 51->62, 60, 76-90
+app\blueprints\helpers.py                    28      2     12      2    90%   16, 32
+app\blueprints\main\__init__.py               2      0      0      0   100%
+app\blueprints\main\routes.py                 8      0      0      0   100%
+app\blueprints\notices\__init__.py            0      0      0      0   100%
+app\blueprints\reviews\__init__.py            2      0      0      0   100%
+app\blueprints\reviews\routes.py             30      6      8      3    76%   26, 33-34, 46-47, 51
+app\blueprints\services\__init__.py           2      0      0      0   100%
+app\blueprints\services\routes.py            23      1      2      1    92%   36
+app\constants.py                              1      0      0      0   100%
+app\extensions.py                             6      0      0      0   100%
+app\forms.py                                 37      0      0      0   100%
+app\models\__init__.py                        6      0      0      0   100%
+app\models\appointment.py                    24      2      2      1    88%   45, 49
+app\models\notice.py                         12      1      0      0    92%   23
+app\models\review.py                         13      1      0      0    92%   37
+app\models\service.py                        16      1      0      0    94%   34
+app\models\user.py                           16      1      0      0    94%   34
+app\seed.py                                  21     21     10      0     0%   6-97
+app\services\__init__.py                      0      0      0      0   100%
+app\services\appointment_service.py          51      0      2      0   100%
+app\services\contracts.py                    14      0      6      0   100%
+app\services\errors.py                       16      0      0      0   100%
+app\services\repositories.py                129      9     10      2    91%   197, 203, 208, 216-219, 222, 225
+app\services\sql_repositories.py            111      5     12      3    93%   99, 105, 216-221, 235
+app\services\state_machine.py                21      0      2      0   100%
+app\services\user_service.py                 61      1     14      2    96%   99, 100->103
+app\services\validators.py                   72      1     40      1    98%   85
+-------------------------------------------------------------------------------------
+TOTAL                                       965    112    152     23    86%
+149 passed, 1 warning in 39.15s
