@@ -111,29 +111,50 @@ class Gitea:
         return resp.json() if resp.text else {}
 
     def ensure_repo(self):
+        """确保仓库存在。
+
+        auto_init 设为 False：空仓库不会触发 pre-receive 钩子（Windows 下 git 钩子
+        可能存在执行权限问题），而 issue 功能不依赖初始提交。
+        """
         try:
             return self._call("GET", f"/repos/{OWNER}/{REPO}")
         except RuntimeError:
-            return self._call("POST", "/user/repos", json={"name": REPO, "auto_init": True,
+            return self._call("POST", "/user/repos", json={"name": REPO, "auto_init": False,
                                                            "description": "便民服务系统缺陷跟踪"})
 
     def ensure_labels(self):
-        existing = {label["name"] for label in self._call("GET", f"/repos/{OWNER}/{REPO}/labels")}
+        """创建缺失的标签，并返回 name → id 映射（Gitea 的 issue 接口要传标签 id）。"""
+        existing = {label["name"]: label["id"] for label in self._call("GET", f"/repos/{OWNER}/{REPO}/labels")}
         for name, color in LABELS:
             if name not in existing:
-                self._call("POST", f"/repos/{OWNER}/{REPO}/labels", json={"name": name, "color": color})
+                created = self._call(
+                    "POST", f"/repos/{OWNER}/{REPO}/labels", json={"name": name, "color": color}
+                )
+                existing[name] = created["id"]
+        self.label_ids = existing
+        return existing
+
+    def label_ids_for(self, names):
+        return [self.label_ids[name] for name in names if name in self.label_ids]
 
     def create_issue(self, defect):
         return self._call(
             "POST", f"/repos/{OWNER}/{REPO}/issues",
-            json={"title": defect["title"], "body": defect["body"], "labels": defect["labels"]},
+            json={
+                "title": defect["title"],
+                "body": defect["body"],
+                "labels": self.label_ids_for(defect["labels"]),
+            },
         )
 
     def comment(self, index, body):
         self._call("POST", f"/repos/{OWNER}/{REPO}/issues/{index}/comments", json={"body": body})
 
     def add_labels(self, index, labels):
-        self._call("POST", f"/repos/{OWNER}/{REPO}/issues/{index}/labels", json={"labels": labels})
+        self._call(
+            "POST", f"/repos/{OWNER}/{REPO}/issues/{index}/labels",
+            json={"labels": self.label_ids_for(labels)},
+        )
 
     def close(self, index):
         self._call("PATCH", f"/repos/{OWNER}/{REPO}/issues/{index}", json={"state": "closed"})

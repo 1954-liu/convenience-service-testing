@@ -2,8 +2,16 @@
 
 > 对应实验五要求 2、3：缺陷管理与生命周期跟踪。
 >
-> **工具说明**：本机无 Jira / Bugzilla 环境，改用「仓库内缺陷清单 + Git 提交记录」实现同等管理：
-> 缺陷编号即工单号，修复提交信息包含缺陷编号，形成可追溯的闭环。字段与 Jira 对齐，便于将来迁移。
+> **工具说明**：缺陷用**自建 Gitea 1.22.6 issue tracker** 管理（http://127.0.0.1:3300/qa/convenience-service）。
+>
+> 为什么是 Gitea：实验指导书点名的 Jira / Bugzilla / GitHub Issues 在本机都不可用——
+> Jira 需要 Atlassian 账号与许可、Bugzilla 依赖 Perl 环境、GitHub Issues 需要远程仓库与账号凭据。
+> Gitea 是单文件二进制 + SQLite 的自托管 issue tracker，API 与工作流同构于 GitHub Issues，
+> 可完全离线运行，字段（标签）与 Jira 对齐，因此用它承担缺陷管理职责。
+>
+> 缺陷编号 ↔ issue 编号：**BUG-01 → #1、BUG-02 → #2、BUG-03 → #3**，全部走完
+> `新建 → confirmed → fixed → verified → closed` 生命周期，每个状态迁移都有评论记录与标签。
+> 证据：`reports/测试/issues/`（issue JSON 快照、映射表、页面截图）。
 
 ## 1. 缺陷字段定义
 
@@ -97,3 +105,22 @@
 | SYS-02 | SQLite 写入并发串行 | 生产换 MySQL（设计限制） |
 | SYS-03 | 会话超时未配置 | 生产配置会话生命周期 |
 | SYS-04 | 公告模块 P2 未实现 | 需求裁剪，后续增量 |
+
+## 6. issue 跟踪证据（自建 Gitea）
+
+| BUG 编号 | Issue | 状态迁移（Gitea 评论 + 标签） | 链接 |
+|---|---|---|---|
+| BUG-01 | #1 | 新建 → confirmed → fixed → verified → closed | http://127.0.0.1:3300/qa/convenience-service/issues/1 |
+| BUG-02 | #2 | 新建 → confirmed → fixed → verified → closed | http://127.0.0.1:3300/qa/convenience-service/issues/2 |
+| BUG-03 | #3 | 新建 → confirmed → fixed → verified → closed | http://127.0.0.1:3300/qa/convenience-service/issues/3 |
+
+标签体系：`severity/{blocker,critical,major,minor}`、`priority/{P0..P3}`、`module/{services,admin,appointments}`、
+`status/{confirmed,fixed,verified}`、`type/interface`。
+
+证据文件（`reports/测试/issues/`）：
+
+- `gitea-issues.json`：API 拉取的 issue 全量快照（状态、标签、评论数）
+- `README.md`：BUG 编号 ↔ issue 编号映射
+- `gitea-issues-closed.png`：已关闭 issue 列表截图（3 条全部关闭，标签完整）
+- `gitea-issue-1-detail.png`：BUG-01 详情页截图（含生命周期评论）
+- `gitea_issues.py`（tools/）：可重放的建单脚本（建仓库→建标签→建 issue→加评论与标签→关闭）

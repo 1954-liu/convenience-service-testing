@@ -1,0 +1,370 @@
+{
+  "repo": "qa/convenience-service",
+  "issues": [
+    {
+      "id": 3,
+      "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/issues/3",
+      "html_url": "http://127.0.0.1:3300/qa/convenience-service/issues/3",
+      "number": 3,
+      "user": {
+        "id": 1,
+        "login": "qa",
+        "login_name": "",
+        "source_id": 0,
+        "full_name": "",
+        "email": "qa@example.com",
+        "avatar_url": "http://127.0.0.1:3300/avatars/a0ad2b4fa60ec7eeac37493a7e9c00ac",
+        "html_url": "http://127.0.0.1:3300/qa",
+        "language": "",
+        "is_admin": true,
+        "last_login": "1970-01-01T08:00:00+08:00",
+        "created": "2026-11-26T19:02:00+08:00",
+        "restricted": false,
+        "active": true,
+        "prohibit_login": false,
+        "location": "",
+        "website": "",
+        "description": "",
+        "visibility": "public",
+        "followers_count": 0,
+        "following_count": 0,
+        "starred_repos_count": 0,
+        "username": "qa"
+      },
+      "original_author": "",
+      "original_author_id": 0,
+      "title": "[在线预约接口] 预约服务未校验用户存在性，可产生孤儿预约",
+      "body": "**发现来源**：测试实验三 集成测试（集成点 1：用户管理 → 在线预约）\n\n**重现步骤**：直接调用 AppointmentService.create(user_id=不存在的 id, ...)\n\n**预期结果**：拒绝创建，或由数据库外键拦截\n\n**实际结果**：SQLite 默认不校验外键，成功插入孤儿预约\n\n**根因**：接口协作缺口——用户管理负责身份、预约模块负责预约，无人校验「预约必须属于真实用户」\n\n**修复**：为 SQLite 连接启用 PRAGMA foreign_keys=ON（测试实验三，提交 2056f38）\n\n**验证**：新增回归用例 test_i1_orphan_appointment_blocked_by_foreign_key 通过\n\n**遗留**：建议给 AppointmentService 注入 UserRepository 做业务层显式校验",
+      "ref": "",
+      "assets": [],
+      "labels": [
+        {
+          "id": 11,
+          "name": "module/appointments",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "0e8a16",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/11"
+        },
+        {
+          "id": 7,
+          "name": "priority/P2",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "fbca04",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/7"
+        },
+        {
+          "id": 3,
+          "name": "severity/major",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "fbca04",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/3"
+        },
+        {
+          "id": 13,
+          "name": "status/confirmed",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "ededed",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/13"
+        },
+        {
+          "id": 14,
+          "name": "status/fixed",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "0e8a16",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/14"
+        },
+        {
+          "id": 15,
+          "name": "status/verified",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "0075ca",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/15"
+        },
+        {
+          "id": 12,
+          "name": "type/interface",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "d4c5f9",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/12"
+        }
+      ],
+      "milestone": null,
+      "assignee": null,
+      "assignees": null,
+      "state": "closed",
+      "is_locked": false,
+      "comments": 3,
+      "created_at": "2026-11-26T19:02:21+08:00",
+      "updated_at": "2026-11-26T19:02:21+08:00",
+      "closed_at": "2026-11-26T19:02:21+08:00",
+      "due_date": null,
+      "pull_request": null,
+      "repository": {
+        "id": 1,
+        "name": "convenience-service",
+        "owner": "qa",
+        "full_name": "qa/convenience-service"
+      },
+      "pin_order": 0
+    },
+    {
+      "id": 2,
+      "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/issues/2",
+      "html_url": "http://127.0.0.1:3300/qa/convenience-service/issues/2",
+      "number": 2,
+      "user": {
+        "id": 1,
+        "login": "qa",
+        "login_name": "",
+        "source_id": 0,
+        "full_name": "",
+        "email": "qa@example.com",
+        "avatar_url": "http://127.0.0.1:3300/avatars/a0ad2b4fa60ec7eeac37493a7e9c00ac",
+        "html_url": "http://127.0.0.1:3300/qa",
+        "language": "",
+        "is_admin": true,
+        "last_login": "1970-01-01T08:00:00+08:00",
+        "created": "2026-11-26T19:02:00+08:00",
+        "restricted": false,
+        "active": true,
+        "prohibit_login": false,
+        "location": "",
+        "website": "",
+        "description": "",
+        "visibility": "public",
+        "followers_count": 0,
+        "following_count": 0,
+        "starred_repos_count": 0,
+        "username": "qa"
+      },
+      "original_author": "",
+      "original_author_id": 0,
+      "title": "[后台管理] 预约列表只显示 user_id，不显示用户名",
+      "body": "**发现来源**：测试实验一 黑盒功能测试（TC-ADMIN-05）\n\n**重现步骤**\n1. 以管理员登录\n2. 进入「预约管理」页面\n\n**预期结果**：「用户」列显示预约人用户名（如 tester）\n\n**实际结果**：只显示数字 user_id（如 2）\n\n**根因**：AppointmentRecord 未携带用户名，模板只能渲染 ID\n\n**修复**：DTO 增加 user_name，仓储 join users（构造实验五 R4，提交 45586a9）\n\n**验证**：重跑黑盒脚本 TC-ADMIN-05 通过；集成用例 test_i3_new_appointment_visible_in_admin 通过",
+      "ref": "",
+      "assets": [],
+      "labels": [
+        {
+          "id": 10,
+          "name": "module/admin",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "5319e7",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/10"
+        },
+        {
+          "id": 7,
+          "name": "priority/P2",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "fbca04",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/7"
+        },
+        {
+          "id": 3,
+          "name": "severity/major",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "fbca04",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/3"
+        },
+        {
+          "id": 13,
+          "name": "status/confirmed",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "ededed",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/13"
+        },
+        {
+          "id": 14,
+          "name": "status/fixed",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "0e8a16",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/14"
+        },
+        {
+          "id": 15,
+          "name": "status/verified",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "0075ca",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/15"
+        }
+      ],
+      "milestone": null,
+      "assignee": null,
+      "assignees": null,
+      "state": "closed",
+      "is_locked": false,
+      "comments": 3,
+      "created_at": "2026-11-26T19:02:21+08:00",
+      "updated_at": "2026-11-26T19:02:21+08:00",
+      "closed_at": "2026-11-26T19:02:21+08:00",
+      "due_date": null,
+      "pull_request": null,
+      "repository": {
+        "id": 1,
+        "name": "convenience-service",
+        "owner": "qa",
+        "full_name": "qa/convenience-service"
+      },
+      "pin_order": 0
+    },
+    {
+      "id": 1,
+      "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/issues/1",
+      "html_url": "http://127.0.0.1:3300/qa/convenience-service/issues/1",
+      "number": 1,
+      "user": {
+        "id": 1,
+        "login": "qa",
+        "login_name": "",
+        "source_id": 0,
+        "full_name": "",
+        "email": "qa@example.com",
+        "avatar_url": "http://127.0.0.1:3300/avatars/a0ad2b4fa60ec7eeac37493a7e9c00ac",
+        "html_url": "http://127.0.0.1:3300/qa",
+        "language": "",
+        "is_admin": true,
+        "last_login": "1970-01-01T08:00:00+08:00",
+        "created": "2026-11-26T19:02:00+08:00",
+        "restricted": false,
+        "active": true,
+        "prohibit_login": false,
+        "location": "",
+        "website": "",
+        "description": "",
+        "visibility": "public",
+        "followers_count": 0,
+        "following_count": 0,
+        "starred_repos_count": 0,
+        "username": "qa"
+      },
+      "original_author": "",
+      "original_author_id": 0,
+      "title": "[服务查询] 超长关键词提示后输入框被清空",
+      "body": "**发现来源**：测试实验一 黑盒功能测试（TC-QUERY-04）\n\n**重现步骤**\n1. 进入服务查询页\n2. 输入 51 个字符的关键词\n3. 点击搜索\n\n**预期结果**：提示「关键词长度不能超过 50 个字符」，输入框保留原输入便于修改\n\n**实际结果**：提示正常出现，但输入框被清空\n\n**根因**：services/routes.py 校验失败后把 keyword 置为空串\n\n**修复**：校验失败时保留原始输入（构造实验五 R3，提交 45586a9）\n\n**验证**：重跑黑盒脚本 TC-QUERY-04 通过，回归用例 test_service_search_rejects_too_long_keyword 通过",
+      "ref": "",
+      "assets": [],
+      "labels": [
+        {
+          "id": 9,
+          "name": "module/services",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "1d76db",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/9"
+        },
+        {
+          "id": 8,
+          "name": "priority/P3",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "c2e0c6",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/8"
+        },
+        {
+          "id": 4,
+          "name": "severity/minor",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "0e8a16",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/4"
+        },
+        {
+          "id": 13,
+          "name": "status/confirmed",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "ededed",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/13"
+        },
+        {
+          "id": 14,
+          "name": "status/fixed",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "0e8a16",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/14"
+        },
+        {
+          "id": 15,
+          "name": "status/verified",
+          "exclusive": false,
+          "is_archived": false,
+          "color": "0075ca",
+          "description": "",
+          "url": "http://127.0.0.1:3300/api/v1/repos/qa/convenience-service/labels/15"
+        }
+      ],
+      "milestone": null,
+      "assignee": null,
+      "assignees": null,
+      "state": "closed",
+      "is_locked": false,
+      "comments": 3,
+      "created_at": "2026-11-26T19:02:20+08:00",
+      "updated_at": "2026-11-26T19:02:21+08:00",
+      "closed_at": "2026-11-26T19:02:21+08:00",
+      "due_date": null,
+      "pull_request": null,
+      "repository": {
+        "id": 1,
+        "name": "convenience-service",
+        "owner": "qa",
+        "full_name": "qa/convenience-service"
+      },
+      "pin_order": 0
+    }
+  ],
+  "mapping": [
+    {
+      "bug_id": "BUG-01",
+      "issue_number": 1,
+      "title": "[服务查询] 超长关键词提示后输入框被清空",
+      "state": "closed",
+      "url": "http://127.0.0.1:3300/qa/convenience-service/issues/1"
+    },
+    {
+      "bug_id": "BUG-02",
+      "issue_number": 2,
+      "title": "[后台管理] 预约列表只显示 user_id，不显示用户名",
+      "state": "closed",
+      "url": "http://127.0.0.1:3300/qa/convenience-service/issues/2"
+    },
+    {
+      "bug_id": "BUG-03",
+      "issue_number": 3,
+      "title": "[在线预约接口] 预约服务未校验用户存在性，可产生孤儿预约",
+      "state": "closed",
+      "url": "http://127.0.0.1:3300/qa/convenience-service/issues/3"
+    }
+  ]
+}
