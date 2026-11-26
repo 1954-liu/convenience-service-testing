@@ -8,3 +8,8 @@ pytest>=8.0
 pytest-cov>=5.0
 requests>=2.31
 python-dotenv>=1.0
+
+# 系统测试（测试实验四）
+locust>=2.20          # 性能压测
+waitress>=3.0         # 压测用的生产级 WSGI 服务器（keep-alive）
+selenium>=4.15        # 真实浏览器兼容性测试

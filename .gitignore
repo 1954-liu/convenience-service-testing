@@ -23,3 +23,7 @@ Thumbs.db
 
 # 实验报告（提交物，二进制文件不入库）
 reports/**/*.docx
+
+# SQLite WAL 临时文件
+*.db-wal
+*.db-shm
