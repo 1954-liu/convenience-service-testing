@@ -24,7 +24,7 @@
 | 冒烟测试 | 2 | 2 | 2 | 0 | 100% |
 | **自动化小计** | **187** | **187** | **187** | **0** | **100%** |
 | 黑盒功能测试 | 27 | 27 | 25（首轮）/ 27（复测） | 2（首轮） | 92.6% → 100% |
-| 系统测试检查项 | 26 | 26 | 26 | 0 | 100%（Firefox 未安装，未覆盖） |
+| 系统测试检查项 | 29 | 29 | 29 | 0 | 100% |
 
 单元测试构成：字段校验 44、用户服务 12、状态机 14、契约 5、白盒路径 19。
 集成测试构成：用户仓储 12、预约服务 14、SQL 实现替换 8、UI 流程 19、评价服务 15、模块接口 23。
@@ -53,8 +53,8 @@ $ python tools/run_system_tests.py
 $ python -m locust -f tools/locustfile.py --headless -u 200 -r 20 --run-time 25s ...
 200 并发：2061 请求、0 失败、平均 6.63 ms、P90 18 ms
 
-$ python tools/run_browser_tests.py
-Chrome / Edge × 1920×1080 / 1366×768 / 375×667 → 6/6 通过
+$ python tools/run_browser_tests_pw.py
+Chrome / Edge / Firefox × 1920×1080 / 1366×768 / 375×667 → 9/9 通过
 ```
 
 ## 3. 缺陷统计
@@ -84,19 +84,18 @@ Chrome / Edge × 1920×1080 / 1366×768 / 375×667 → 6/6 通过
 | 安全性 | SQL 注入、XSS、CSRF、越权、会话 7 项全部通过 | 达标 |
 | 易用性 | 统一导航与反馈机制、字段级错误提示、危险操作二次确认 | 良好 |
 | 可维护性 | 四层架构、业务层无框架依赖、核心模块覆盖率 91%+、文档齐全 | 良好 |
-| 兼容性 | Chrome + Edge × 三种分辨率 6/6 通过（Selenium 实测）；Firefox 未安装 | 满足（2/3 浏览器） |
+| 兼容性 | Chrome + Edge + Firefox × 三种分辨率 9/9 通过（Selenium + Playwright 实测） | 满足 |
 
 **综合结论**：系统在功能、性能、可靠性、安全性、可维护性五个维度达到发布标准；
-兼容性用 Selenium 在 Chrome 与 Edge × 三种分辨率下实测 6/6 通过，Firefox 因未安装未覆盖，判定为「满足（2/3 浏览器）」。
+兼容性用 Selenium（Chrome/Edge）与 Playwright（Firefox）在三种分辨率下实测 9/9 通过。
 缺陷全部关闭，无阻断级问题。
 
 ## 5. 发布结论
 
 **建议有条件发布**，条件如下：
 
-1. 安装 Firefox 后补跑 `tools/run_browser_tests.py`，完成三浏览器覆盖；
-2. 生产环境完成配置：MySQL 8.0、会话超时（`PERMANENT_SESSION_LIFETIME`）、HTTPS + Cookie Secure，
-   并使用 waitress/gunicorn 等生产级 WSGI 服务器（Werkzeug 开发服务器 `Connection: close` 会导致高频新建连接）。
+生产环境完成配置：MySQL 8.0、会话超时（`PERMANENT_SESSION_LIFETIME`）、HTTPS + Cookie Secure，
+并使用 waitress/gunicorn 等生产级 WSGI 服务器（Werkzeug 开发服务器 `Connection: close` 会导致高频新建连接）。
 
 条件满足后即可发布为 v1.0。
 
@@ -106,5 +105,5 @@ Chrome / Edge × 1920×1080 / 1366×768 / 375×667 → 6/6 通过
 2. **缺陷管理工具化**：迁移到 GitHub Issues 或 Jira，用标签与工作流替代手写清单；
 3. **性能基线化**：在目标部署环境用 Locust 重跑基线并作为发布门槛；压测时注意服务器连接模型（keep-alive），
    避免把客户端的端口耗尽误判为服务端错误；
-4. **兼容性补齐**：安装 Firefox 完成三浏览器覆盖，并用截图比对做视觉回归；
+4. **兼容性视觉回归**：把 Playwright 截图比对纳入基线，捕获样式回归；
 5. **契约测试**：为模块接口建立 OpenAPI 契约，防止接口协作缺陷（如 BUG-03）再次出现。

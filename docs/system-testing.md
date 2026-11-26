@@ -5,7 +5,7 @@
 > **工具澄清**：早先版本称「本机无法安装 Locust/JMeter 与浏览器驱动」，该结论**未经实测、是错误的**。
 > 后续实际验证：Locust 2.47.0、waitress 3.0、Selenium 4.54 均可正常安装，
 > 机器上已安装 Chrome 157 与 Edge 158（Firefox 未安装）。本节数据均来自**真实工具实测**：
-> 性能用 Locust 压测，兼容性用 Selenium 驱动真实浏览器采集。
+> 性能用 Locust 压测，兼容性用 Selenium（Chrome/Edge）与 Playwright（Firefox）驱动真实浏览器采集。
 
 ## 1. 测试范围与方法
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | 功能测试 | 端到端业务流程串测 | requests 会话模拟真实用户操作 |
 | 性能测试 | 50 / 100 / 200 并发虚拟用户 | **Locust 2.47.0** + waitress（keep-alive） |
-| 兼容性测试 | 两种浏览器 × 三种分辨率的真实渲染 | **Selenium 4.54** + Chrome 157 / Edge 158（headless） |
+| 兼容性测试 | 三种浏览器 × 三种分辨率的真实渲染 | **Selenium 4.54**（Chrome/Edge）+ **Playwright 1.65**（Firefox） |
 | 安全性测试 | SQL 注入、XSS、CSRF、越权、会话 | requests 构造恶意输入 + 数据库校验 |
 
 ## 2. 功能测试（端到端）
@@ -80,30 +80,34 @@
 
 这条留作经验：压测出现错误率时要先区分「服务端问题」与「压测客户端/服务器连接模型问题」。
 
-## 4. 兼容性测试（Selenium 真实浏览器）
+## 4. 兼容性测试（真实浏览器）
 
 ### 4.1 配置
 
 | 项 | 配置 |
 |---|---|
-| 工具 | Selenium 4.54 + ChromeDriver / EdgeDriver（Selenium Manager 自动匹配） |
-| 浏览器 | Chrome 157.0.8103.79、Edge 158.0.4370.33（Firefox 未安装，未覆盖） |
+| 工具 | Selenium 4.54（Chrome/Edge）+ Playwright 1.65（Firefox，自带浏览器构建） |
+| 浏览器 | Chrome 157.0.8103.79、Edge 158.0.4370.33、Firefox（Playwright 构建） |
 | 分辨率 | 1920×1080、1366×768、375×667（移动端） |
 | 页面 | 首页、服务列表、登录页 |
-| 检查项 | 标题加载、关键元素可见（导航/服务卡片/输入框）、横向溢出（scrollWidth − innerWidth） |
-| 证据 | `reports/测试/screenshots/` 下 18 张截图 |
+| 检查项 | 标题加载、关键元素可见、横向溢出（scrollWidth − innerWidth） |
+| 证据 | screenshots/（Selenium 18 张）+ screenshots-pw/（Playwright 27 张） |
 
 ### 4.2 结果
 
 | 浏览器 | 1920×1080 | 1366×768 | 375×667 |
 |---|---|---|---|
-| Chrome 157 | ✅ 通过（溢出 0px） | ✅ 通过 | ✅ 通过 |
-| Edge 158 | ✅ 通过（溢出 0px） | ✅ 通过 | ✅ 通过 |
+| Chrome 157 | ✅ 通过（溢出 0px） | ✅ 通过（0px） | ✅ 通过（0px） |
+| Edge 158 | ✅ 通过（0px） | ✅ 通过（0px） | ✅ 通过（0px） |
+| Firefox | ✅ 通过（0px） | ✅ 通过（0px） | ✅ 通过（0px） |
 
-**6/6 组合通过**：三个页面在两种浏览器、三种分辨率下均正确渲染，无横向溢出
-（1366/375 档 scrollWidth 比 innerWidth 小 15px，是滚动条占位，不是破版）。
+**9/9 组合通过**：三种浏览器 × 三种分辨率下，三个关键页面均正确渲染、无横向溢出。
 
-**局限**：Firefox 未安装，未覆盖第三种浏览器；如需完整三浏览器覆盖，需先安装 Firefox。
+### 4.3 关于 Firefox 的补充说明
+
+早期版本称「浏览器驱动装不了、Firefox 未覆盖」。实测结果：`winget install Mozilla.Firefox` 因需要提权未成功；
+改用 **Playwright 自带的 Firefox 构建**（`playwright install firefox`，安装到用户目录、无需管理员权限）后成功驱动，
+补齐三浏览器覆盖。
 
 ## 5. 安全性测试
 
@@ -134,21 +138,19 @@
 |---|---|---|
 | 功能 | 端到端 10 个步骤全部通过 | ✅ 满足 |
 | 性能 | 50/100/200 并发平均 5.8–6.6 ms、错误率 0% | ✅ 满足（≤3 s、≤1%） |
-| 兼容性 | Chrome + Edge × 三种分辨率 6/6 通过；Firefox 未安装 | ✅ 满足（2/3 浏览器） |
+| 兼容性 | Chrome + Edge + Firefox × 三种分辨率 9/9 通过 | ✅ 满足 |
 | 安全性 | 7 项检查全部通过 | ✅ 满足 |
 
 ## 7. 发布建议
 
-**建议发布，附带两个条件：**
+**建议发布，附带一个条件：**
 
-1. **补齐 Firefox 覆盖**：安装 Firefox 后跑一次 `tools/run_browser_tests.py`，完成三浏览器验证；
-2. **生产环境配置**：换 MySQL、设置会话超时与 Cookie Secure、开启 HTTPS，并使用 waitress/gunicorn 等生产级服务器。
+**生产环境配置**：换 MySQL、设置会话超时与 Cookie Secure、开启 HTTPS，并使用 waitress/gunicorn 等生产级服务器。
 
 ## 8. 遗留问题
 
 | 编号 | 问题 | 影响 | 计划 |
 |---|---|---|---|
-| SYS-01 | Firefox 未安装，兼容性只覆盖 2/3 浏览器 | 少量用户浏览器未验证 | 安装 Firefox 后补测 |
 | SYS-02 | SQLite 写入并发串行 | 高并发预约写锁等待 | 生产换 MySQL |
 | SYS-03 | 会话超时未配置 | 长期不操作会话不过期 | 生产配置会话生命周期 |
 | SYS-04 | 公告模块页面缺失（P2） | 功能不完整 | 后续增量 |
