@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field %}
+
+{% block title %}在线预约 - 便民服务系统{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <h2 class="h4 mb-3">在线预约</h2>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ render_field(form.service_id, "form-select") }}
+      {{ render_field(form.slot_start) }}
+      {{ render_field(form.remark) }}
+      <button class="btn btn-primary" type="submit">提交预约</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('appointments.index') }}">返回我的预约</a>
+    </form>
+    <p class="text-muted small mt-3">提示：每个时段容量有限，满额后需选择其他时段；预约状态由管理员确认后生效。</p>
+  </div>
+</div>
+{% endblock %}

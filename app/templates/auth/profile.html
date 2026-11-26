@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field %}
+
+{% block title %}个人信息 - 便民服务系统{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h2 class="h4 mb-3">个人信息</h2>
+    <dl class="row">
+      <dt class="col-sm-3">用户名</dt>
+      <dd class="col-sm-9">{{ current_user.username }}</dd>
+    </dl>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ render_field(form.email) }}
+      {{ render_field(form.phone) }}
+      {{ form.submit(class="btn btn-primary") }}
+    </form>
+  </div>
+</div>
+{% endblock %}

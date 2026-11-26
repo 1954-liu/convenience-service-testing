@@ -10,10 +10,12 @@
 from sqlalchemy import func
 
 from app.extensions import db
-from app.models import Appointment, Service, User
+from app.models import Appointment, Review, Service, User
 from app.services.repositories import (
     AppointmentRecord,
     AppointmentRepository,
+    ReviewRecord,
+    ReviewRepository,
     ServiceRecord,
     ServiceRepository,
     UserAccount,
@@ -64,6 +66,25 @@ def _to_appointment(row):
         remark=row.remark,
         id=row.id,
         slot_end=row.slot_end,
+        service_name=row.service.name if row.service is not None else "",
+        created_at=row.created_at,
+    )
+
+
+def _to_review(row):
+    """reviews 行 → ReviewRecord（服务与评价人由预约关联推导）。"""
+    appointment = row.appointment
+    return ReviewRecord(
+        appointment_id=row.appointment_id,
+        rating=row.rating,
+        content=row.content,
+        id=row.id,
+        service_id=appointment.service_id if appointment is not None else None,
+        username=(
+            appointment.user.username
+            if appointment is not None and appointment.user is not None
+            else ""
+        ),
         created_at=row.created_at,
     )
 
@@ -155,6 +176,12 @@ class SqlAlchemyServiceRepository(ServiceRepository):
     def list_all(self):
         return [_to_service(row) for row in Service.query.order_by(Service.id).all()]
 
+    def search(self, keyword=""):
+        query = Service.query.filter_by(is_active=True)
+        if keyword:
+            query = query.filter(Service.name.contains(keyword))
+        return [_to_service(row) for row in query.order_by(Service.id).all()]
+
 
 # ---------------- 预约仓储 ----------------
 
@@ -209,3 +236,36 @@ class SqlAlchemyAppointmentRepository(AppointmentRepository):
         row.status = status
         db.session.commit()
         return _to_appointment(row)
+
+    def list_all(self):
+        rows = Appointment.query.order_by(Appointment.slot_start).all()
+        return [_to_appointment(row) for row in rows]
+
+
+# ---------------- 评价仓储 ----------------
+
+class SqlAlchemyReviewRepository(ReviewRepository):
+    """评价仓储的 SQLAlchemy 实现。"""
+
+    def add(self, record):
+        row = Review(
+            appointment_id=record.appointment_id,
+            rating=record.rating,
+            content=record.content,
+        )
+        db.session.add(row)
+        db.session.commit()
+        return _to_review(row)
+
+    def get_by_appointment(self, appointment_id):
+        row = Review.query.filter_by(appointment_id=appointment_id).first()
+        return _to_review(row) if row else None
+
+    def list_by_service(self, service_id):
+        rows = (
+            Review.query.join(Appointment, Review.appointment_id == Appointment.id)
+            .filter(Appointment.service_id == service_id)
+            .order_by(Review.created_at.desc())
+            .all()
+        )
+        return [_to_review(row) for row in rows]

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}{{ service.name }} - 服务详情{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('services.index') }}" class="btn btn-sm btn-outline-secondary mb-3">← 返回服务列表</a>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h2 class="h4">{{ service.name }}</h2>
+    <p class="text-muted small mb-2">
+      {{ categories.get(service.category, service.category) }} · 时长 {{ service.duration_minutes }} 分钟 · 每时段上限 {{ service.capacity_per_slot }} 人
+    </p>
+    <p>{{ service.description }}</p>
+    {% if current_user.is_authenticated %}
+    <a class="btn btn-primary" href="{{ url_for('appointments.create', service_id=service.id) }}">预约该服务</a>
+    {% else %}
+    <a class="btn btn-primary" href="{{ url_for('auth.login', next=url_for('appointments.create', service_id=service.id)) }}">登录后预约</a>
+    {% endif %}
+  </div>
+</div>
+
+<h3 class="h5 mb-3">服务评价（{{ reviews|length }}）</h3>
+{% if reviews %}
+<ul class="list-group">
+  {% for review in reviews %}
+  <li class="list-group-item">
+    <div class="d-flex justify-content-between">
+      <strong>{{ review.username }}</strong>
+      <span class="text-warning">{{ '★' * review.rating }}</span>
+    </div>
+    <div class="text-muted small">{{ review.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+    <p class="mb-0">{{ review.content }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">该服务暂无评价。</p>
+{% endif %}
+{% endblock %}

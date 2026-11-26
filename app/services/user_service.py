@@ -106,11 +106,15 @@ class UserService:
 
     def deactivate(self, user_id):
         """停用账户（软删除）。Pre: 用户存在。"""
+        return self.set_active(user_id, False)
+
+    def set_active(self, user_id, active):
+        """启用/停用账户。Pre: 用户存在。Post: 返回账户的 is_active 与入参一致。"""
         account = self._repo.get(user_id)
         require(account is not None, "用户不存在。", field="user_id")
-        account.is_active = False
+        account.is_active = bool(active)
         updated = self._repo.update(account)
-        ensure(updated is not None and updated.is_active is False, "账户停用失败。")
+        ensure(updated is not None and updated.is_active is bool(active), "账户状态更新失败。")
         return updated
 
     def delete(self, user_id):

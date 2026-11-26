@@ -1,4 +1,4 @@
-"""用户管理模块蓝图（实验四实现）。
+"""用户管理模块蓝图。"""
+from app.blueprints.auth.routes import auth_bp
 
-功能：注册、登录、退出、个人信息修改。
-"""
+__all__ = ["auth_bp"]

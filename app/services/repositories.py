@@ -58,6 +58,20 @@ class AppointmentRecord:
     remark: str = ""
     id: Optional[int] = None
     slot_end: Optional[datetime] = None
+    service_name: str = ""
+    created_at: datetime = field(default_factory=datetime.now)
+
+
+@dataclass
+class ReviewRecord:
+    """评价领域对象（对应表 reviews）。"""
+
+    appointment_id: int
+    rating: int
+    content: str = ""
+    id: Optional[int] = None
+    service_id: Optional[int] = None
+    username: str = ""
     created_at: datetime = field(default_factory=datetime.now)
 
 
@@ -112,6 +126,10 @@ class ServiceRepository(ABC):
     def list_all(self):
         """返回全部服务项目。"""
 
+    @abstractmethod
+    def search(self, keyword=""):
+        """按名称关键词搜索已上架服务；keyword 为空返回全部已上架服务。"""
+
 
 class AppointmentRepository(ABC):
     """预约仓储接口。"""
@@ -139,6 +157,26 @@ class AppointmentRepository(ABC):
     @abstractmethod
     def update_status(self, appointment_id, status):
         """更新预约状态，返回更新后的记录；不存在返回 None。"""
+
+    @abstractmethod
+    def list_all(self):
+        """返回全部预约（后台管理用，按时段升序）。"""
+
+
+class ReviewRepository(ABC):
+    """评价仓储接口。"""
+
+    @abstractmethod
+    def add(self, record):
+        """新增评价，返回带 id 的记录。"""
+
+    @abstractmethod
+    def get_by_appointment(self, appointment_id):
+        """查询某预约的评价，不存在返回 None。"""
+
+    @abstractmethod
+    def list_by_service(self, service_id):
+        """查询某服务的全部评价（按时间倒序）。"""
 
 
 class InMemoryUserRepository(UserRepository):

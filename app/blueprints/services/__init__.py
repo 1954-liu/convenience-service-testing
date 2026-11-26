@@ -1,4 +1,4 @@
-"""服务查询模块蓝图（实验二/四实现）。
+"""服务查询模块蓝图。"""
+from app.blueprints.services.routes import services_bp
 
-功能：服务搜索、分类浏览、详情查看。
-"""
+__all__ = ["services_bp"]

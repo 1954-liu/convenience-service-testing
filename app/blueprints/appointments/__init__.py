@@ -1,4 +1,4 @@
-"""在线预约模块蓝图（实验二/四实现）。
+"""在线预约模块蓝图。"""
+from app.blueprints.appointments.routes import appointments_bp
 
-功能：选择服务、填写信息、提交预约。
-"""
+__all__ = ["appointments_bp"]

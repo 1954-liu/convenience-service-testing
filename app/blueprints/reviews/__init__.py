@@ -1,4 +1,4 @@
-"""反馈评价模块蓝图（实验四实现）。
+"""反馈评价模块蓝图。"""
+from app.blueprints.reviews.routes import reviews_bp
 
-功能：提交评价、查看历史评价。
-"""
+__all__ = ["reviews_bp"]

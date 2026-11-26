@@ -3,15 +3,25 @@
 {% block title %}首页 - 便民服务系统{% endblock %}
 
 {% block content %}
-<h1 class="mb-3">便民服务系统</h1>
-<p class="lead">实验一「软件开发概述与项目初始化」已完成。系统规划的功能模块如下：</p>
+<div class="p-5 mb-4 bg-light rounded-3">
+  <h1 class="display-6">便民服务系统</h1>
+  <p class="lead mb-3">在线查询便民服务、预约办理时段、提交服务评价。</p>
+  <a class="btn btn-primary" href="{{ url_for('services.index') }}">查询服务</a>
+  {% if not current_user.is_authenticated %}
+  <a class="btn btn-outline-primary" href="{{ url_for('auth.register') }}">注册账号</a>
+  {% else %}
+  <a class="btn btn-outline-primary" href="{{ url_for('appointments.create') }}">在线预约</a>
+  {% endif %}
+</div>
 
-<div class="row row-cols-1 row-cols-md-2 g-3">
+<h2 class="h4 mb-3">功能模块</h2>
+<div class="row row-cols-1 row-cols-md-3 g-3">
   <div class="col">
     <div class="card h-100">
       <div class="card-body">
         <h5 class="card-title">用户管理</h5>
-        <p class="card-text text-muted">注册、登录、退出、个人信息修改</p>
+        <p class="card-text text-muted">注册、登录、个人信息维护</p>
+        <a href="{{ url_for('auth.login') }}" class="stretched-link">进入</a>
       </div>
     </div>
   </div>
@@ -19,7 +29,8 @@
     <div class="card h-100">
       <div class="card-body">
         <h5 class="card-title">服务查询</h5>
-        <p class="card-text text-muted">服务搜索、分类浏览、详情查看</p>
+        <p class="card-text text-muted">关键词搜索、分类浏览、详情查看</p>
+        <a href="{{ url_for('services.index') }}" class="stretched-link">进入</a>
       </div>
     </div>
   </div>
@@ -27,15 +38,8 @@
     <div class="card h-100">
       <div class="card-body">
         <h5 class="card-title">在线预约</h5>
-        <p class="card-text text-muted">选择服务、填写信息、提交预约</p>
-      </div>
-    </div>
-  </div>
-  <div class="col">
-    <div class="card h-100">
-      <div class="card-body">
-        <h5 class="card-title">公告资讯</h5>
-        <p class="card-text text-muted">公告列表、详情、关键词搜索</p>
+        <p class="card-text text-muted">选择服务与时段、提交预约、查看进度</p>
+        <a href="{{ url_for('appointments.create') }}" class="stretched-link">进入</a>
       </div>
     </div>
   </div>
@@ -43,7 +47,8 @@
     <div class="card h-100">
       <div class="card-body">
         <h5 class="card-title">反馈评价</h5>
-        <p class="card-text text-muted">提交评价、查看历史评价</p>
+        <p class="card-text text-muted">对已完成的服务提交评分与评价</p>
+        <a href="{{ url_for('appointments.index') }}" class="stretched-link">进入</a>
       </div>
     </div>
   </div>
@@ -51,7 +56,17 @@
     <div class="card h-100">
       <div class="card-body">
         <h5 class="card-title">后台管理</h5>
-        <p class="card-text text-muted">服务管理、用户管理、预约管理</p>
+        <p class="card-text text-muted">服务、用户、预约管理（仅管理员）</p>
+        <a href="{{ url_for('admin.index') }}" class="stretched-link">进入</a>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">公告资讯</h5>
+        <p class="card-text text-muted">公告列表、详情与关键词搜索</p>
+        <span class="text-muted small">（P2，后续增量）</span>
       </div>
     </div>
   </div>

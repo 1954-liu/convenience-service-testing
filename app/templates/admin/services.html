@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_macros.html" import render_field %}
+
+{% block title %}服务管理 - 后台{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h4 mb-0">服务管理</h2>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.index') }}">返回后台首页</a>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header">新增服务项目</div>
+  <div class="card-body">
+    <form method="post" novalidate class="row g-3">
+      {{ form.hidden_tag() }}
+      <div class="col-md-6">{{ render_field(form.name) }}</div>
+      <div class="col-md-6">{{ render_field(form.category, "form-select") }}</div>
+      <div class="col-md-6">{{ render_field(form.capacity_per_slot) }}</div>
+      <div class="col-md-6">{{ render_field(form.duration_minutes) }}</div>
+      <div class="col-12">{{ render_field(form.description) }}</div>
+      <div class="col-12">
+        <div class="form-check">
+          {{ form.is_active(class="form-check-input") }}
+          {{ form.is_active.label(class="form-check-label") }}
+        </div>
+      </div>
+      <div class="col-12">{{ form.submit(class="btn btn-primary") }}</div>
+    </form>
+  </div>
+</div>
+
+<h3 class="h5 mb-2">服务列表（{{ services|length }}）</h3>
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead><tr><th>ID</th><th>名称</th><th>分类</th><th>容量</th><th>时长</th><th>状态</th></tr></thead>
+    <tbody>
+      {% for item in services %}
+      <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ SERVICE_CATEGORIES.get(item.category, item.category) }}</td>
+        <td>{{ item.capacity_per_slot }}</td>
+        <td>{{ item.duration_minutes }} 分钟</td>
+        <td>{% if item.is_active %}<span class="badge bg-success">已上架</span>{% else %}<span class="badge bg-secondary">已下架</span>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

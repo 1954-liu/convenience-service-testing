@@ -1,4 +1,4 @@
-"""后台管理模块蓝图（实验四实现）。
+"""后台管理模块蓝图。"""
+from app.blueprints.admin.routes import admin_bp
 
-功能：服务管理、用户管理、预约管理。
-"""
+__all__ = ["admin_bp"]

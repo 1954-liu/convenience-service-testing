@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}服务查询 - 便民服务系统{% endblock %}
+
+{% block content %}
+<h2 class="h4 mb-3">服务查询</h2>
+
+<form class="row g-2 mb-4" method="get" action="{{ url_for('services.index') }}">
+  <div class="col-sm-8">
+    <input type="text" name="q" class="form-control" placeholder="输入关键词搜索服务（1-50 个字符，留空显示全部）" value="{{ keyword }}">
+  </div>
+  <div class="col-sm-4 d-flex gap-2">
+    <button class="btn btn-primary" type="submit">搜索</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('services.index') }}">重置</a>
+  </div>
+</form>
+
+{% if services %}
+<div class="row row-cols-1 row-cols-md-2 g-3">
+  {% for item in services %}
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{ item.name }}</h5>
+        <p class="card-text text-muted small mb-2">
+          {{ categories.get(item.category, item.category) }} · 时长 {{ item.duration_minutes }} 分钟 · 每时段上限 {{ item.capacity_per_slot }} 人
+        </p>
+        <p class="card-text">{{ item.description }}</p>
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('services.detail', service_id=item.id) }}">查看详情</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-warning">未找到匹配的服务，请更换关键词。</div>
+{% endif %}
+{% endblock %}

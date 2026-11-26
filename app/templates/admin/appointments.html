@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge with context %}
+
+{% block title %}预约管理 - 后台{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h4 mb-0">预约管理</h2>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.index') }}">返回后台首页</a>
+</div>
+
+{% if appointments %}
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead><tr><th>ID</th><th>用户</th><th>服务</th><th>时段</th><th>状态</th><th>备注</th><th class="text-end">操作</th></tr></thead>
+    <tbody>
+      {% for item in appointments %}
+      <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.user_id }}</td>
+        <td>{{ item.service_name }}</td>
+        <td>{{ item.slot_start.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ status_badge(item.status) }}</td>
+        <td class="text-muted small">{{ item.remark or '—' }}</td>
+        <td class="text-end">
+          {% if item.status == 'pending' %}
+          <form method="post" action="{{ url_for('admin.transition', appointment_id=item.id, action='confirm') }}" class="d-inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-sm btn-outline-primary" type="submit">确认</button>
+          </form>
+          {% endif %}
+          {% if item.status == 'confirmed' %}
+          <form method="post" action="{{ url_for('admin.transition', appointment_id=item.id, action='complete') }}" class="d-inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-sm btn-outline-success" type="submit">完成</button>
+          </form>
+          {% endif %}
+          {% if item.status in ('pending', 'confirmed') %}
+          <form method="post" action="{{ url_for('admin.transition', appointment_id=item.id, action='cancel') }}" class="d-inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-sm btn-outline-danger" type="submit">取消</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-muted">暂无预约记录。</p>
+{% endif %}
+{% endblock %}

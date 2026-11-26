@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}提交评价 - 便民服务系统{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <h2 class="h4 mb-3">提交评价</h2>
+    <p class="text-muted">
+      服务项目：{{ appointment.service_name }}
+      （{{ appointment.slot_start.strftime('%Y-%m-%d %H:%M') }}）
+    </p>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.rating.label(class="form-label") }}
+        {% for subfield in form.rating %}
+        <div class="form-check form-check-inline">
+          {{ subfield(class="form-check-input") }}
+          {{ subfield.label(class="form-check-label") }}
+        </div>
+        {% endfor %}
+        {% if form.rating.errors %}
+        <div class="text-danger small">{{ form.rating.errors[0] }}</div>
+        {% endif %}
+      </div>
+      <div class="mb-3">
+        {{ form.content.label(class="form-label") }}
+        {{ form.content(class="form-control" + (" is-invalid" if form.content.errors else ""), rows=4) }}
+        {% if form.content.errors %}
+        <div class="invalid-feedback d-block">{{ form.content.errors[0] }}</div>
+        {% endif %}
+      </div>
+      <button class="btn btn-primary" type="submit">提交评价</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('appointments.index') }}">返回我的预约</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
