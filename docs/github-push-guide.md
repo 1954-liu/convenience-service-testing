@@ -61,7 +61,7 @@ git push -u origin main
 
 1. 刷新 <https://github.com/1954-liu/convenience-service-testing>
    应该能看到 `app/`、`tests/`、`docs/`、`README.md` 等文件
-2. 点 **Commits**（或地址加 `/commits/main`），应该看到 **13 次提交**，
+2. 点 **Commits**（或地址加 `/commits/main`），应该看到 **25 次提交**，
    其中就有：
    - `45586a9` refactor(delivery): 服务工厂与评价服务下沉、缺陷修复与交付文档
    - `2056f38` test(integration): 模块接口集成测试与接口缺陷修复（BUG-03）
