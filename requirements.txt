@@ -14,3 +14,6 @@ locust>=2.20          # 性能压测
 waitress>=3.0         # 压测用的生产级 WSGI 服务器（keep-alive）
 selenium>=4.15        # 真实浏览器兼容性测试
 playwright>=1.40       # 真实浏览器兼容性测试（Firefox 构建）
+
+# 数据库驱动（切换 MySQL 时使用）
+pymysql>=1.1        # MySQL 驱动（DATABASE_URL=mysql+pymysql://...）

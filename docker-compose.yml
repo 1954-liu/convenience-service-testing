@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: conv-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: convenience_service
+      MYSQL_USER: conv_user
+      MYSQL_PASSWORD: Conv2026pass
+      TZ: Asia/Shanghai
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-prootpass"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build: .
+    container_name: conv-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: mysql+pymysql://conv_user:Conv2026pass@db:3306/convenience_service?charset=utf8mb4
+      SECRET_KEY: change-me-in-production
+    ports:
+      - "8000:8000"
+
+volumes:
+  mysql_data:
