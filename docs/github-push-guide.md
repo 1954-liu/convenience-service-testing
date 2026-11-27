@@ -18,12 +18,16 @@
 4. 现在仓库应该显示一个「Quick setup」页面（说明是空仓库了）
 
 > 3 个 issue 不受影响——issue 和代码是分开存的。
+> 删除后仓库文件虽然空了，但历史里还留着「创建 README」「删除 README」两条提交，
+> 与本地历史无共同祖先，因此下文推送要用 `-f` 强制覆盖。
 
 ---
 
 ## 第 2 步：生成推送用的 Token（GitHub 不允许用账号密码推送）
 
-1. 打开 <https://github.com/settings/tokens>
+> ⚠️ 注意：token 在**个人账号设置**里，不在仓库的 Settings 页面（仓库 Settings 里的 Deploy keys 是另一回事）。
+
+1. 直接打开 <https://github.com/settings/tokens>，或者：点右上角头像 → **Settings** → 左侧最下 **Developer settings** → **Personal access tokens** → **Tokens (classic)**
 2. 点 **Generate new token** → 选 **Generate new token (classic)**
 3. 填写：
    - **Note**：`convenience-service push`
@@ -43,7 +47,7 @@ cd D:\张洪\convenience-service
 
 git remote add origin https://github.com/1954-liu/convenience-service-testing.git
 git branch -M main
-git push -u origin main
+git push -f -u origin main   # 远端还留着自动生成的 README 提交，需强制覆盖（只影响那两条无用提交）
 ```
 
 推送时会提示输入账号密码：
@@ -77,7 +81,7 @@ git push -u origin main
 |---|---|---|
 | `Support for password authentication was removed` | 密码框里填了账号密码 | 改填 token |
 | `Authentication failed` | 填错 token / token 过期 / 没勾 `repo` | 重新生成 token；或到「控制面板 → 凭据管理器 → Windows 凭据」删掉 `git:https://github.com` 那条再试 |
-| `! [rejected] main -> main (fetch first)` | 仓库不是空的（README 还在） | 回到第 1 步删除 README |
+| `! [rejected] main -> main (fetch first)` / `refusing to merge unrelated histories` | 远端还留着旧提交（README 的创建/删除） | 用 `git push -f -u origin main` 覆盖；或回第 1 步把仓库彻底清空 |
 | `src refspec main does not match any` | 本地分支名不是 main | 先执行 `git branch -M main` |
 | `Failed to connect to github.com` / 超时 | 网络到 GitHub 不稳定 | 多试几次；或换个网络（手机热点）再推 |
 | `remote: Permission to ... denied` | token 属于别的账号 / 无仓库权限 | 确认仓库地址里的用户是你（1954-liu） |
