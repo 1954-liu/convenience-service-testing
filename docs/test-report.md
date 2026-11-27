@@ -9,7 +9,7 @@
 | 被测系统 | 便民服务系统（Flask 3.1.3 + SQLite，五个构造实验的最终成果） |
 | 测试周期 | 与构造过程交错，覆盖构造实验一~五、测试实验一~五 |
 | 测试层级 | 单元测试、集成测试、系统测试（功能/性能/兼容/安全） |
-| 测试工具 | pytest、pytest-cov、requests、Flask 测试客户端、Locust（压测）、Selenium + Playwright（浏览器）、自建 Gitea（缺陷跟踪） |
+| 测试工具 | pytest、pytest-cov、requests、Flask 测试客户端、Locust（压测）、Selenium + Playwright（浏览器）、GitHub Issues（缺陷跟踪） |
 | 测试环境 | Windows 10/11，Python 3.12.14，测试库独立于开发库 |
 | 执行入口 | `pytest -q`（自动化）、`tools/run_functional_tests.py`（黑盒）、`tools/run_system_tests.py`（系统） |
 
@@ -102,7 +102,7 @@ Chrome / Edge / Firefox × 1920×1080 / 1366×768 / 375×667 → 9/9 通过
 ## 6. 改进建议
 
 1. **测试自动化**：把黑盒、系统、浏览器测试脚本接入 CI，每次提交自动跑，形成回归基线；
-2. **缺陷管理工具化**：已用自建 Gitea 承载 issue 生命周期；若团队使用 Jira/GitHub，可平移现有标签与状态流；
+2. **缺陷管理工具化**：已用 GitHub Issues（https://github.com/1954-liu/convenience-service-testing）承载 issue 生命周期，后续可迁移到 Jira 或叠加标签体系；
 3. **性能基线化**：在目标部署环境用 Locust 重跑基线并作为发布门槛；压测时注意服务器连接模型（keep-alive），
    避免把客户端的端口耗尽误判为服务端错误；
 4. **兼容性视觉回归**：把 Playwright 截图比对纳入基线，捕获样式回归；

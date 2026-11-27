@@ -1,0 +1,12 @@
+{
+  "url": "https://github.com/1954-liu/convenience-service-testing/issues?q=is%3Aissue+updated%3A%3E%40today-1w+sort%3Aupdated-desc",
+  "issues": {
+    "3": "[在线预约接口] 预约服务未校验用户存在性，可产生孤儿预约",
+    "2": "[后台管理] 预约列表只显示 user_id，不显示用户名",
+    "1": "[服务查询] 超长关键词提示后输入框被清空"
+  },
+  "stats": {
+    "open": null,
+    "closed": null
+  }
+}

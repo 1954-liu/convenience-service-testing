@@ -1,0 +1,20 @@
+{
+  "#1": {
+    "state": "open",
+    "labels": [],
+    "comments": 0,
+    "title": "[服务查询] 超长关键词提示后输入框被清空\n #1"
+  },
+  "#2": {
+    "state": "open",
+    "labels": [],
+    "comments": 0,
+    "title": "[后台管理] 预约列表只显示 user_id，不显示用户名\n #2"
+  },
+  "#3": {
+    "state": "open",
+    "labels": [],
+    "comments": 0,
+    "title": "[在线预约接口] 预约服务未校验用户存在性，可产生孤儿预约\n #3"
+  }
+}

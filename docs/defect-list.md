@@ -2,16 +2,18 @@
 
 > 对应实验五要求 2、3：缺陷管理与生命周期跟踪。
 >
-> **工具说明**：缺陷用**自建 Gitea 1.22.6 issue tracker** 管理（http://127.0.0.1:3300/qa/convenience-service）。
+> **工具说明**：缺陷用 **GitHub Issues** 管理，仓库 <https://github.com/1954-liu/convenience-service-testing>。
 >
-> 为什么是 Gitea：实验指导书点名的 Jira / Bugzilla / GitHub Issues 在本机都不可用——
-> Jira 需要 Atlassian 账号与许可、Bugzilla 依赖 Perl 环境、GitHub Issues 需要远程仓库与账号凭据。
-> Gitea 是单文件二进制 + SQLite 的自托管 issue tracker，API 与工作流同构于 GitHub Issues，
-> 可完全离线运行，字段（标签）与 Jira 对齐，因此用它承担缺陷管理职责。
+> 为什么是 GitHub Issues：实验指导书要求「Jira / Bugzilla / GitHub Issues 三选一」——
+> Jira 需 Atlassian 账号与许可（本机注册未成功）、Bugzilla 依赖 Perl 环境，
+> 最终采用 GitHub Issues：真实托管、教师可直接打开仓库核验，且 issue 的打开/评论/关闭
+> 天然对应缺陷的生命周期。
+> （开发过程中还用自建 Gitea 验证过同一套 issue 工作流，作为本地备用方案；最终提交以 GitHub 为准。）
 >
-> 缺陷编号 ↔ issue 编号：**BUG-01 → #1、BUG-02 → #2、BUG-03 → #3**，全部走完
-> `新建 → confirmed → fixed → verified → closed` 生命周期，每个状态迁移都有评论记录与标签。
-> 证据：`reports/测试证据/issues/`（issue JSON 快照、映射表、页面截图）。
+> 缺陷编号 ↔ issue 编号：**BUG-01 → #1、BUG-02 → #2、BUG-03 → #3**，
+> 全部以 `Closed as completed` 关闭，每条 issue 含 3 条生命周期评论（确认 / 修复 / 验证），
+> 正文记录严重程度、优先级、所属模块、重现步骤、预期结果与实际结果。
+> 证据：`reports/测试证据/issues/`（列表页与详情页截图、抓取的结构化快照）。
 
 ## 1. 缺陷字段定义
 
@@ -106,21 +108,19 @@
 | SYS-03 | 会话超时未配置 | 生产配置会话生命周期 |
 | SYS-04 | 公告模块 P2 未实现 | 需求裁剪，后续增量 |
 
-## 6. issue 跟踪证据（自建 Gitea）
+## 6. issue 跟踪证据（GitHub Issues）
 
-| BUG 编号 | Issue | 状态迁移（Gitea 评论 + 标签） | 链接 |
+| BUG 编号 | Issue | 状态 | 链接 |
 |---|---|---|---|
-| BUG-01 | #1 | 新建 → confirmed → fixed → verified → closed | http://127.0.0.1:3300/qa/convenience-service/issues/1 |
-| BUG-02 | #2 | 新建 → confirmed → fixed → verified → closed | http://127.0.0.1:3300/qa/convenience-service/issues/2 |
-| BUG-03 | #3 | 新建 → confirmed → fixed → verified → closed | http://127.0.0.1:3300/qa/convenience-service/issues/3 |
-
-标签体系：`severity/{blocker,critical,major,minor}`、`priority/{P0..P3}`、`module/{services,admin,appointments}`、
-`status/{confirmed,fixed,verified}`、`type/interface`。
+| BUG-01 | #1 | ✅ Closed as completed（3 条评论） | https://github.com/1954-liu/convenience-service-testing/issues/1 |
+| BUG-02 | #2 | ✅ Closed as completed（3 条评论） | https://github.com/1954-liu/convenience-service-testing/issues/2 |
+| BUG-03 | #3 | ✅ Closed as completed（3 条评论） | https://github.com/1954-liu/convenience-service-testing/issues/3 |
 
 证据文件（`reports/测试证据/issues/`）：
 
-- `gitea-issues.json`：API 拉取的 issue 全量快照（状态、标签、评论数）
-- `README.md`：BUG 编号 ↔ issue 编号映射
-- `gitea-issues-closed.png`：已关闭 issue 列表截图（3 条全部关闭，标签完整）
-- `gitea-issue-1-detail.png`：BUG-01 详情页截图（含生命周期评论）
-- `gitea_issues.py`（tools/）：可重放的建单脚本（建仓库→建标签→建 issue→加评论与标签→关闭）
+- `github-issues-list.png`：Issues 列表截图（3 条，状态 Closed）
+- `github-issue-1.png` / `github-issue-2.png` / `github-issue-3.png`：各 issue 详情
+  （正文 + 确认/修复/验证 三条评论 + 关闭记录）
+- `github-issues-list.json` / `github-issues-detail.json`：抓取的结构化快照
+- 操作指南：`docs/github-issue-guide.md`
+- （历史）`gitea-issues.json`、`gitea-*.png`：早期用自建 Gitea 验证同一工作流时的记录，已不作为提交依据

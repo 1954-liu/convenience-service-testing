@@ -26,7 +26,7 @@
 2. **Title** 复制下面第一个标题
 3. **Add a description** 里粘贴对应的整段正文（含表格与检查项）
 4. 右侧 **Labels** 可以先不管（严重度/优先级都写在正文里，报告里会说明）
-5. 点 **Submit new issue**
+5. 点右上角绿色按钮 **Create**（旧版叫 `Submit new issue`，新版多数界面显示 `Create` 或 `Create issue`；认位置即可：**右上角绿色按钮**）
 6. 回到 Issues 列表，重复 3 次
 
 > 三个 issue 的标题与正文见本文档第 4 节，直接整段复制即可。
