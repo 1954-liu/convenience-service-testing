@@ -61,7 +61,7 @@ git push -u origin main
 
 1. 刷新 <https://github.com/1954-liu/convenience-service-testing>
    应该能看到 `app/`、`tests/`、`docs/`、`README.md` 等文件
-2. 点 **Commits**（或地址加 `/commits/main`），应该看到 **25 次提交**，
+2. 点 **Commits**（或地址加 `/commits/main`），应该看到 **二十多次提交**（每个实验阶段的提交都在），
    其中就有：
    - `45586a9` refactor(delivery): 服务工厂与评价服务下沉、缺陷修复与交付文档
    - `2056f38` test(integration): 模块接口集成测试与接口缺陷修复（BUG-03）
@@ -86,6 +86,6 @@ git push -u origin main
 
 ## 推完之后会变成什么样
 
-- 一个仓库里同时有：**代码 + 26 次提交历史 + 3 个缺陷 issue**
+- 一个仓库里同时有：**代码 + 完整提交历史 + 3 个缺陷 issue**
 - issue 评论里写着 `本地仓库提交 45586a9`，老师点 **Commits** 就能对上号
 - 10 份 Word 报告因为 `.gitignore` 排除了 `reports/**/*.docx`，**不会**上传（报告单独交）
