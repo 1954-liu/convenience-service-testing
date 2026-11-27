@@ -1,13 +1,14 @@
 services:
+  # 数据库密码通过 .env 注入（.env 已被 .gitignore 排除，不会提交）
   db:
     image: mysql:8.0
     container_name: conv-mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?请在 .env 中设置 MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: convenience_service
-      MYSQL_USER: conv_user
-      MYSQL_PASSWORD: Conv2026pass
+      MYSQL_USER: ${MYSQL_USER:-conv_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?请在 .env 中设置 MYSQL_PASSWORD}
       TZ: Asia/Shanghai
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     ports:
@@ -15,7 +16,7 @@ services:
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-prootpass"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
       interval: 5s
       timeout: 3s
       retries: 20
@@ -28,8 +29,8 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: mysql+pymysql://conv_user:Conv2026pass@db:3306/convenience_service?charset=utf8mb4
-      SECRET_KEY: change-me-in-production
+      DATABASE_URL: mysql+pymysql://${MYSQL_USER:-conv_user}:${MYSQL_PASSWORD}@db:3306/convenience_service?charset=utf8mb4
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
     ports:
       - "8000:8000"
 

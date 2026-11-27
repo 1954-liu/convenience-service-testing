@@ -18,8 +18,8 @@ CREATE DATABASE IF NOT EXISTS convenience_service
   DEFAULT CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
--- 2. 建专用账号（密码可自行修改，注意记下来）
-CREATE USER IF NOT EXISTS 'conv_user'@'localhost' IDENTIFIED BY 'Conv2026pass';
+-- 2. 建专用账号（把 '你自己设一个密码' 换成你设的密码，注意记下来）
+CREATE USER IF NOT EXISTS 'conv_user'@'localhost' IDENTIFIED BY '你自己设一个密码';
 
 -- 3. 授权
 GRANT ALL PRIVILEGES ON convenience_service.* TO 'conv_user'@'localhost';
@@ -29,7 +29,7 @@ FLUSH PRIVILEGES;
 SHOW DATABASES LIKE 'convenience_service';
 ```
 
-执行成功后告诉我：**账号 `conv_user` 的密码**（如果你改了密码，就告诉我改后的那个）。
+执行成功后告诉我：**账号 `conv_user` 的密码**（你自己设的那个；不要提交到仓库）。
 
 > 如果你嫌建账号麻烦，也可以直接告诉我 root 的密码，但我建议用专用账号——
 > 万一以后要删库重来，不会影响你本地其它库。
