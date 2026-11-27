@@ -9,7 +9,7 @@
 | 被测系统 | 便民服务系统（Flask 3.1.3 + SQLite，五个构造实验的最终成果） |
 | 测试周期 | 与构造过程交错，覆盖构造实验一~五、测试实验一~五 |
 | 测试层级 | 单元测试、集成测试、系统测试（功能/性能/兼容/安全） |
-| 测试工具 | pytest、pytest-cov、requests、Flask 测试客户端、Locust（压测）、Selenium + Playwright（浏览器）、GitHub Issues（缺陷跟踪） |
+| 测试工具 | pytest、pytest-cov、requests、Flask 测试客户端、Locust（压测）、Selenium + Playwright（浏览器）、MySQL 8.0 + SQLite（双库验证）、GitHub Issues（缺陷跟踪） |
 | 测试环境 | Windows 10/11，Python 3.12.14，测试库独立于开发库 |
 | 执行入口 | `pytest -q`（自动化）、`tools/run_functional_tests.py`（黑盒）、`tools/run_system_tests.py`（系统） |
 
@@ -107,3 +107,11 @@ Chrome / Edge / Firefox × 1920×1080 / 1366×768 / 375×667 → 9/9 通过
    避免把客户端的端口耗尽误判为服务端错误；
 4. **兼容性视觉回归**：把 Playwright 截图比对纳入基线，捕获样式回归；
 5. **契约测试**：为模块接口建立 OpenAPI 契约，防止接口协作缺陷（如 BUG-03）再次出现。
+
+## 六、跨数据库与并发写复测（补充）
+
+- 数据库由 SQLite 切换为 MySQL 8.0.46 后，187 条自动化测试全部通过；修复了两处方言差异
+  （`DATETIME(6)` 微秒精度、`check_same_thread` 参数）。
+- Locust 复测（20 秒）：50/100/200 并发下错误率均为 0，中位响应 5 ms，平均 9.11/16.23/22.08 ms。
+- 并发写测试暴露并修复 **BUG-04（并发预约超卖）**：修复前容量 1 的时段在 20 线程并发下
+  写入 4–5 条；修复后（加锁读 `SELECT ... FOR UPDATE` + 死锁重试）10 轮均为 1 成功 / 19 拒绝 / 0 超卖。

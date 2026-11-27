@@ -29,3 +29,10 @@ def _enable_sqlite_foreign_keys(dbapi_connection, connection_record):
     cursor.execute("PRAGMA foreign_keys=ON")
     cursor.execute("PRAGMA journal_mode=WAL")   # 文件库开启 WAL，提升并发读性能
     cursor.close()
+
+from sqlalchemy import DateTime  # noqa: E402
+from sqlalchemy.dialects import mysql  # noqa: E402
+
+# MySQL 的 DATETIME 默认精度为 0（不存微秒），会让「同一份代码换库后行为不同」；
+# 这里用方言变体统一成 6 位微秒，SQLite/其它数据库仍用标准 DateTime。
+TimestampType = DateTime().with_variant(mysql.DATETIME(fsp=6), "mysql")

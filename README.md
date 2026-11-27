@@ -11,7 +11,7 @@
 | Web 框架 | Flask 3.x |
 | 模板引擎 | Jinja2 |
 | ORM | Flask-SQLAlchemy |
-| 数据库 | SQLite（开发/测试），可切换 MySQL 8.0 |
+| 数据库 | SQLite 3（单元/集成测试）+ MySQL 8.0.46（系统测试/生产形态），切换只改 `DATABASE_URL` |
 | 用户认证 | Flask-Login |
 | 表单处理 | Flask-WTF |
 | 前端 | HTML/CSS/JavaScript + Bootstrap 5 |
@@ -124,7 +124,8 @@ convenience-service/
 
 ## 当前状态
 
-- 自动化测试：**187 passed**（单元 94 + 集成 91 + 冒烟 2）
+- 自动化测试：**187 passed**（单元 94 + 集成 91 + 冒烟 2）；MySQL 8.0 下同样 187 passed
+- 并发测试：20 线程 × 10 轮抢容量 1 的时段 → 1 成功 / 19 拒绝 / 0 超卖（修复 BUG-04 后）
 - 覆盖率：全项目 86%，核心业务模块 91%~100%
 - 黑盒功能用例：27/27 通过
 - 系统测试：功能 10/10；性能 200 并发平均 6.63 ms、错误率 0%（Locust）；兼容 Chrome+Edge+Firefox 9/9（Selenium + Playwright）；安全 7/7

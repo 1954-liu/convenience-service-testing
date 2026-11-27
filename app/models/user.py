@@ -1,7 +1,7 @@
 """用户数据模型（表 users）。"""
 from datetime import datetime
 
-from app.extensions import db
+from app.extensions import TimestampType, db
 
 
 class User(db.Model):
@@ -19,7 +19,7 @@ class User(db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     is_active = db.Column(db.Boolean, nullable=False, default=True)
     is_admin = db.Column(db.Boolean, nullable=False, default=False)
-    created_at = db.Column(db.DateTime, nullable=False, default=datetime.now)
+    created_at = db.Column(TimestampType, nullable=False, default=datetime.now)
 
     appointments = db.relationship(
         "Appointment", back_populates="user", cascade="all, delete-orphan", lazy="select"

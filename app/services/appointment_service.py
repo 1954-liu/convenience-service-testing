@@ -51,25 +51,23 @@ class AppointmentService:
         require(service is not None, "服务项目不存在。", field="service_id")
         require(service.is_active, "服务项目已下架，无法预约。", field="service_id")
 
-        before = self._appointments.count_active_in_slot(service_id, slot_start)
-        require(
-            before < service.capacity_per_slot,
-            f"该时段已满（{before}/{service.capacity_per_slot}），请选择其他时段。",
-            field="slot_start",
-        )
-
-        record = self._appointments.add(
+        # 容量检查与插入必须在一个原子操作里完成（BUG-04）：
+        # 若先 count 再 add，并发请求会同时通过检查导致超卖。
+        record = self._appointments.add_within_capacity(
             AppointmentRecord(
                 user_id=user_id,
                 service_id=service_id,
                 slot_start=slot_start,
                 status="pending",
                 remark=remark,
-            )
+            ),
+            service.capacity_per_slot,
         )
-
-        after = self._appointments.count_active_in_slot(service_id, slot_start)
-        ensure(after == before + 1, "预约创建后，该时段占用数未正确增加。")
+        require(
+            record is not None,
+            f"该时段已满（最多 {service.capacity_per_slot} 人），请选择其他时段。",
+            field="slot_start",
+        )
         ensure(record.id is not None, "预约未能持久化（缺少主键）。")
         self._assert_invariants(record)
         return record

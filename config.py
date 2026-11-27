@@ -44,13 +44,18 @@ class TestingConfig(BaseConfig):
 
     _TEST_URI = os.environ.get("TEST_DATABASE_URL", "sqlite:///:memory:")
     SQLALCHEMY_DATABASE_URI = _TEST_URI
-    # 内存库必须复用同一连接（否则每个连接都是独立空库）；
-    # 文件库则使用默认连接池，让并发测试的每个线程拿到独立连接。
-    SQLALCHEMY_ENGINE_OPTIONS = (
-        {"poolclass": StaticPool, "connect_args": {"check_same_thread": False}}
-        if _TEST_URI == "sqlite:///:memory:"
-        else {"connect_args": {"check_same_thread": False}}
-    )
+    # 连接参数按数据库类型区分：
+    # - 内存 SQLite 必须复用同一连接（否则每个连接都是独立空库）；
+    # - 文件 SQLite / MySQL 用默认连接池，MySQL 额外开启连接前探活。
+    if _TEST_URI == "sqlite:///:memory:":
+        SQLALCHEMY_ENGINE_OPTIONS = {
+            "poolclass": StaticPool,
+            "connect_args": {"check_same_thread": False},
+        }
+    elif _TEST_URI.startswith("sqlite"):
+        SQLALCHEMY_ENGINE_OPTIONS = {"connect_args": {"check_same_thread": False}}
+    else:
+        SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
     WTF_CSRF_ENABLED = False
 
 

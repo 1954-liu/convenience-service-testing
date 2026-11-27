@@ -1,7 +1,7 @@
 """反馈评价数据模型（表 reviews）。"""
 from datetime import datetime
 
-from app.extensions import db
+from app.extensions import TimestampType, db
 
 
 class Review(db.Model):
@@ -24,7 +24,7 @@ class Review(db.Model):
     )
     rating = db.Column(db.Integer, nullable=False)
     content = db.Column(db.String(200), nullable=False, default="")
-    created_at = db.Column(db.DateTime, nullable=False, default=datetime.now)
+    created_at = db.Column(TimestampType, nullable=False, default=datetime.now)
 
     appointment = db.relationship("Appointment", back_populates="review")
 

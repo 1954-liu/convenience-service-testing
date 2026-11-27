@@ -2,7 +2,7 @@
 from datetime import datetime, timedelta
 
 from app.constants import APPOINTMENT_STATUS
-from app.extensions import db
+from app.extensions import TimestampType, db
 
 _STATUS_SQL = ", ".join(f"'{status}'" for status in APPOINTMENT_STATUS)
 
@@ -21,10 +21,10 @@ class Appointment(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     service_id = db.Column(db.Integer, db.ForeignKey("services.id"), nullable=False, index=True)
-    slot_start = db.Column(db.DateTime, nullable=False)
+    slot_start = db.Column(TimestampType, nullable=False)
     status = db.Column(db.String(12), nullable=False, default="pending")
     remark = db.Column(db.String(200), nullable=False, default="")
-    created_at = db.Column(db.DateTime, nullable=False, default=datetime.now)
+    created_at = db.Column(TimestampType, nullable=False, default=datetime.now)
 
     user = db.relationship("User", back_populates="appointments")
     service = db.relationship("Service", back_populates="appointments")

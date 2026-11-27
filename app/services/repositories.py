@@ -156,6 +156,14 @@ class AppointmentRepository(ABC):
         """统计某服务在某时段的有效预约数（pending + confirmed）。"""
 
     @abstractmethod
+    def add_within_capacity(self, record, capacity):
+        """原子地「检查容量 + 插入预约」，返回新记录；容量已满返回 None。
+
+        并发安全要求：实现必须在同一事务内先锁住服务（或时段）相关的行，
+        再统计并插入，避免多个并发请求同时通过容量检查造成超卖（BUG-04）。
+        """
+
+    @abstractmethod
     def update_status(self, appointment_id, status):
         """更新预约状态，返回更新后的记录；不存在返回 None。"""
 

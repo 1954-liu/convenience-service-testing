@@ -1,7 +1,7 @@
 """服务项目数据模型（表 services）。"""
 from datetime import datetime
 
-from app.extensions import db
+from app.extensions import TimestampType, db
 
 
 class Service(db.Model):
@@ -21,7 +21,7 @@ class Service(db.Model):
     capacity_per_slot = db.Column(db.Integer, nullable=False, default=10)
     duration_minutes = db.Column(db.Integer, nullable=False, default=30)
     is_active = db.Column(db.Boolean, nullable=False, default=True)
-    created_at = db.Column(db.DateTime, nullable=False, default=datetime.now)
+    created_at = db.Column(TimestampType, nullable=False, default=datetime.now)
 
     appointments = db.relationship("Appointment", back_populates="service", lazy="select")
 

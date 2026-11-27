@@ -7,7 +7,11 @@
 对应实验三要求 5：「实现至少两个模块的数据持久化操作（用户数据增删改查、
 预约记录的创建与查询），说明 ORM 映射关系和数据访问层的设计。」
 """
-from sqlalchemy import func
+import os
+from datetime import timedelta
+
+from sqlalchemy import func, select, text
+from sqlalchemy.exc import OperationalError
 
 from app.extensions import db
 from app.models import Appointment, Review, Service, User
@@ -229,6 +233,54 @@ class SqlAlchemyAppointmentRepository(AppointmentRepository):
                 Appointment.status.in_(ACTIVE_STATUSES),
             ).count()
         )
+
+    def add_within_capacity(self, record, capacity):
+        """容量检查 + 插入的原子操作（BUG-04 修复）。
+
+        并发问题：若先普通 COUNT 再 INSERT，多个并发请求会同时通过容量检查而超卖。
+        修复方式：把「统计」改成**加锁读**（SELECT ... FOR UPDATE）：
+        - 锁定读始终读取最新已提交数据，不受 REPEATABLE READ 旧快照影响；
+        - InnoDB 会同时对「该服务该时段」的索引区间加 next-key 锁，
+          阻塞其他事务向同一时段插入，从而把「检查 + 插入」串行化。
+        统计通过后在同一 session 事务里插入并提交，SQLite 不支持行锁，退化为普通统计。
+
+        返回新记录；容量已满或拿不到锁时返回 None。
+        """
+        table = Appointment.__table__
+        active_ids_stmt = (
+            select(table.c.id)
+            .where(
+                table.c.service_id == record.service_id,
+                table.c.slot_start == record.slot_start,
+                table.c.status.in_(ACTIVE_STATUSES),
+            )
+        )
+        if db.engine.dialect.name != "sqlite":
+            active_ids_stmt = active_ids_stmt.with_for_update()
+        for attempt in range(3):
+            try:
+                active = len(db.session.execute(active_ids_stmt).scalars().all())
+                if active >= capacity:
+                    db.session.rollback()
+                    return None
+                row = Appointment(
+                    user_id=record.user_id,
+                    service_id=record.service_id,
+                    slot_start=record.slot_start,
+                    status=record.status,
+                    remark=record.remark,
+                )
+                db.session.add(row)
+                db.session.commit()
+                return _to_appointment(row)
+            except OperationalError as exc:
+                # 高并发下 InnoDB 可能因 next-key 锁产生死锁（1213），回滚后重试即可。
+                db.session.rollback()
+                is_deadlock = "1213" in str(exc) or "Deadlock" in str(exc)
+                if is_deadlock and attempt < 2:
+                    continue
+                raise
+        return None
 
     def update_status(self, appointment_id, status):
         row = db.session.get(Appointment, appointment_id)

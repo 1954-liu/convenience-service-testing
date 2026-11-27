@@ -13,7 +13,7 @@
 | 开发方式 | 增量迭代，五个构造实验逐步交付可运行增量 |
 | 代码规模 | 应用代码约 1500 行（含模型、服务、蓝图、模板），测试代码约 1100 行 |
 | 技术栈 | Python 3.12 / Flask 3.1 / Jinja2 / Flask-SQLAlchemy / Flask-Login / Flask-WTF / Bootstrap 5 |
-| 数据库 | SQLite 3（开发与测试），可切换 MySQL 8.0 |
+| 数据库 | SQLite 3（单元/集成测试）+ MySQL 8.0.46（系统测试与生产形态）；切换只改 `DATABASE_URL`，时间字段用方言变体保证微秒精度 |
 | 测试 | pytest（164 条自动化测试）+ 功能测试脚本 + 覆盖率统计 |
 
 ## 2. 系统架构

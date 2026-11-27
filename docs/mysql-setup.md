@@ -60,3 +60,18 @@ SHOW DATABASES LIKE 'convenience_service';
 | 忘记 root 密码 | 用 Workbench 里保存的连接直接点进去（Workbench 会记住密码） |
 | 提示 `caching_sha2_password` 相关错误 | 我这边会处理：给账号改成 `mysql_native_password` 或升级驱动 |
 | 中文乱码 | 建库时已指定 `utf8mb4`，我会在建表时再确认字符集 |
+
+---
+
+## 实际执行结果（2026-11-27）
+
+| 步骤 | 结果 |
+|---|---|
+| 建库建账号 | `convenience_service`（utf8mb4），账号 `conv_user`（localhost） |
+| 建表 | 5 张表 + 全部索引在 MySQL 下创建成功（`tools/mysql_setup.py`） |
+| 自动化测试 | **187 passed**（与 SQLite 基线一致） |
+| 性能复测 | 50/100/200 并发：0 失败，中位 5 ms，平均 9.11/16.23/22.08 ms |
+| 并发写测试 | 20 线程 × 10 轮 → 1 成功 / 19 拒绝 / 0 超卖（修复 BUG-04 后） |
+| 结论 | 跨数据库兼容性验证通过；并发超卖缺陷在真实关系库下暴露并修复 |
+
+详细数据见 `docs/system-testing.md` 第 6 节与 `reports/测试证据/locust_mysql_*.csv`。

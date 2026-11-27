@@ -83,6 +83,12 @@ class FakeAppointmentRepository(AppointmentRepository):
             and item.status in ("pending", "confirmed")
         )
 
+    def add_within_capacity(self, record, capacity):
+        """与 SQL 实现语义一致：容量已满返回 None，否则插入。"""
+        if self.count_active_in_slot(record.service_id, record.slot_start) >= capacity:
+            return None
+        return self.add(record)
+
     def update_status(self, appointment_id, status):
         row = self._rows.get(appointment_id)
         if row is None:
