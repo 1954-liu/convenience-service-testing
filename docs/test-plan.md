@@ -37,7 +37,7 @@
 | 人员 | 1 人（开发与测试同一人，承担 Product Owner / Scrum Master / 开发测试角色） |
 | 环境 | Windows 10/11，Python 3.12，SQLite（测试库独立于开发库） |
 | 工具 | pytest、pytest-cov、requests、Flask 测试客户端、Git、Locust（压测）、waitress（压测服务器）、Selenium + Playwright（真实浏览器）、GitHub Issues（缺陷跟踪） |
-| 工具说明 | 缺陷管理采用 GitHub Issues（仓库 https://github.com/1954-liu/convenience-service-testing，issue #1~#3 已闭环）；Jira 注册需账号与许可未通过、Bugzilla 依赖 Perl，故按指导书的「三选一」选 GitHub Issues。性能与兼容性均使用真实工具，不再用模拟替代 |
+| 工具说明 | 缺陷管理采用 GitHub Issues（仓库 https://github.com/1954-liu/convenience-service-testing，issue #1~#4 已闭环）；Jira 注册需账号与许可未通过、Bugzilla 依赖 Perl，故按指导书的「三选一」选 GitHub Issues。性能与兼容性均使用真实工具，不再用模拟替代 |
 | 时间 | 按十个实验分 10 个阶段推进，测试活动与构造活动交错进行 |
 
 ## 4. 进度安排
@@ -61,7 +61,7 @@
 |---|---|---|---|
 | SQLite 写并发成为性能瓶颈 | 高 | 中 | 启用 WAL；性能测试只压读接口；报告注明生产需换 MySQL |
 | 无法安装 Locust/Selenium | 高 | 中 | 用多线程 + requests 模拟并发、UA 模拟兼容性，并在报告注明局限 |
-| Jira/Bugzilla 不可用 | 中 | 低 | 按指导书「三选一」改用 GitHub Issues，issue #1~#3 已闭环 |
+| Jira/Bugzilla 不可用 | 中 | 低 | 按指导书「三选一」改用 GitHub Issues，issue #1~#4 已闭环 |
 | 一人承担开发与测试，独立性不足 | 高 | 中 | 用「构造阶段写测试、测试阶段独立设计用例」分离；缺陷由测试脚本发现而非人工检查 |
 | 需求细节不明确（P2 公告） | 中 | 低 | 标注 P2 未实现，验收时说明 |
 | 时间不足导致测试不充分 | 中 | 高 | 优先保证核心业务（P0）覆盖，P2 延后 |

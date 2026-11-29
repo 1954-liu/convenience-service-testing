@@ -27,3 +27,6 @@ reports/**/*.docx
 # SQLite WAL 临时文件
 *.db-wal
 *.db-shm
+
+# 本地部署变量（含密码，禁止提交）
+deploy/local.conf

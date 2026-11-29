@@ -10,7 +10,7 @@
 > 天然对应缺陷的生命周期。
 > （开发过程中还用自建 Gitea 验证过同一套 issue 工作流，作为本地备用方案；最终提交以 GitHub 为准。）
 >
-> 缺陷编号 ↔ issue 编号：**BUG-01 → #1、BUG-02 → #2、BUG-03 → #3**（BUG-04 为换库阶段新发现，见第 5 节）；
+> 缺陷编号 ↔ issue 编号：**BUG-01 → #1、BUG-02 → #2、BUG-03 → #3、BUG-04 → #4**；
 > 全部以 `Closed as completed` 关闭，每条 issue 含 3 条生命周期评论（确认 / 修复 / 验证），
 > 正文记录严重程度、优先级、所属模块、重现步骤、预期结果与实际结果。
 > 证据：`reports/测试证据/issues/`（列表页与详情页截图、抓取的结构化快照）。
@@ -108,7 +108,7 @@
 | BUG-01 | 测试一（黑盒脚本） | 复现确认 | 构造五 `45586a9` | 重跑黑盒 27/27 | ✅ |
 | BUG-02 | 测试一（黑盒脚本） | 复现确认 | 构造五 `45586a9` | 重跑黑盒 27/27 | ✅ |
 | BUG-03 | 测试三（集成测试） | 归属分析为接口协作问题 | 测试三 `2056f38` | 新增外键回归用例 | ✅ |
-| BUG-04 | 测试四（系统/并发） | 换库复测复现（MySQL 下 20 线程超卖） | 测试四 `add_within_capacity` 改造 | 10 轮并发 0 超卖 + 187 条测试通过 | ✅ |
+| BUG-04 (#4) | 测试四（系统/并发） | 换库复测复现（MySQL 下 20 线程超卖） | 测试四 `add_within_capacity` 改造 | 10 轮并发 0 超卖 + 187 条测试通过 | ✅ |
 
 ## 4. 缺陷分布统计
 
@@ -136,11 +136,12 @@
 | BUG-01 | #1 | ✅ Closed as completed（3 条评论） | https://github.com/1954-liu/convenience-service-testing/issues/1 |
 | BUG-02 | #2 | ✅ Closed as completed（3 条评论） | https://github.com/1954-liu/convenience-service-testing/issues/2 |
 | BUG-03 | #3 | ✅ Closed as completed（3 条评论） | https://github.com/1954-liu/convenience-service-testing/issues/3 |
+| BUG-04 | #4 | ✅ 已修复（issue 待关闭） | https://github.com/1954-liu/convenience-service-testing/issues/4 |
 
 证据文件（`reports/测试证据/issues/`）：
 
 - `github-issues-list.png`：Issues 列表截图（3 条，状态 Closed）
-- `github-issue-1.png` / `github-issue-2.png` / `github-issue-3.png`：各 issue 详情
+- `github-issue-1.png` / `github-issue-2.png` / `github-issue-3.png` / `github-issue-4.png`：各 issue 详情
   （正文 + 确认/修复/验证 三条评论 + 关闭记录）
 - `github-issues-list.json` / `github-issues-detail.json`：抓取的结构化快照
 - 操作指南：`docs/github-issue-guide.md`
