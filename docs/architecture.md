@@ -161,7 +161,7 @@ python tools/run_functional_tests.py                  # 黑盒功能测试（真
 | 集成测试 | `tests/integration/` | 仓储 CRUD、预约服务、评价服务、UI 流程、SQL 实现替换（93 条） |
 | 冒烟测试 | `tests/test_smoke.py` | 首页与健康检查（2 条） |
 | 黑盒功能测试脚本 | `tools/run_functional_tests.py` | 27 条用例，真实 HTTP 执行 |
-| 覆盖率 | `reports/测试证据/coverage-report.txt` | 全项目 86%，核心业务 91%–100% |
+| 覆盖率 | `reports/测试证据/coverage-report.txt` | 全项目 88%，核心业务 88%–100% |
 
 ## 8. 交付清单
 
