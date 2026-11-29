@@ -1,0 +1,57 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "step": "首页可访问",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "step": "服务列表可访问",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "step": "注册新用户",
+      "ok": true,
+      "detail": "HTTP 302 → /auth/login"
+    },
+    {
+      "step": "用户登录",
+      "ok": true,
+      "detail": "HTTP 302"
+    },
+    {
+      "step": "预约表单可访问",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "step": "创建预约",
+      "ok": true,
+      "detail": "HTTP 302 → /appointments/"
+    },
+    {
+      "step": "我的预约可见",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "step": "管理员登录",
+      "ok": true,
+      "detail": "HTTP 302"
+    },
+    {
+      "step": "后台首页可访问",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "step": "后台预约列表含该用户",
+      "ok": true,
+      "detail": "HTTP 200"
+    }
+  ]
+}

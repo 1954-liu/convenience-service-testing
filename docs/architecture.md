@@ -101,7 +101,7 @@ sqlite3 convenience.db < scripts/schema.sql
 ### 5.1 环境要求
 
 - Python 3.8 及以上（开发使用 3.12）
-- 无需额外数据库服务（默认 SQLite）
+- 开发模式无需额外数据库服务（默认 SQLite）；生产/演示可用 `docker compose` 一键起 Web + MySQL（见 docs/docker-deployment.md）
 
 ### 5.2 安装与启动
 

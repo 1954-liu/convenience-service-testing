@@ -18,6 +18,16 @@
 | 版本管理 | Git |
 | 测试 | pytest、coverage.py（实验二起） |
 
+## 容器化部署（可选）
+
+```bash
+# 准备 deploy/local.conf（数据库密码等，已在 .gitignore 中排除）
+docker compose --env-file deploy/local.conf up -d --build
+# 访问 http://localhost:8000
+```
+
+详见 [docs/docker-deployment.md](docs/docker-deployment.md)（Docker Desktop + WSL 2，镜像约 2 GB）。
+
 ## 快速开始
 
 ```bash

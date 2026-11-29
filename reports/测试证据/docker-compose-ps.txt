@@ -1,0 +1,7 @@
+NAME         STATUS                    PORTS
+conv-app     Up 38 seconds             0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+conv-mysql   Up 49 seconds (healthy)   0.0.0.0:3307->3306/tcp, [::]:3307->3306/tcp
+REPOSITORY                TAG         SIZE
+convenience-service-web   latest      592MB
+python                    3.12-slim   179MB
+mysql                     8.0         1.1GB
