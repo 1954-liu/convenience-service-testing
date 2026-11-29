@@ -9,7 +9,7 @@
 | 被测系统 | 便民服务系统（Flask 3.1.3 + SQLite，五个构造实验的最终成果） |
 | 测试周期 | 与构造过程交错，覆盖构造实验一~五、测试实验一~五 |
 | 测试层级 | 单元测试、集成测试、系统测试（功能/性能/兼容/安全） |
-| 测试工具 | pytest、pytest-cov、requests、Flask 测试客户端、Locust（压测）、Selenium + Playwright（浏览器）、MySQL 8.0 + SQLite（双库验证）、GitHub Issues（缺陷跟踪） |
+| 测试工具 | pytest、pytest-cov、requests、Flask 测试客户端、Locust（压测）、Selenium 4.54 + geckodriver（Chrome/Edge/Firefox 真机）、MySQL 8.0 + SQLite（双库验证）、GitHub Issues（缺陷跟踪） |
 | 测试环境 | Windows 10/11，Python 3.12.14，测试库独立于开发库 |
 | 执行入口 | `pytest -q`（自动化）、`tools/run_functional_tests.py`（黑盒）、`tools/run_system_tests.py`（系统） |
 
@@ -84,10 +84,10 @@ Chrome / Edge / Firefox × 1920×1080 / 1366×768 / 375×667 → 9/9 通过
 | 安全性 | SQL 注入、XSS、CSRF、越权、会话 7 项全部通过 | 达标 |
 | 易用性 | 统一导航与反馈机制、字段级错误提示、危险操作二次确认 | 良好 |
 | 可维护性 | 四层架构、业务层无框架依赖、核心模块覆盖率 91%+、文档齐全 | 良好 |
-| 兼容性 | Chrome + Edge + Firefox × 三种分辨率 9/9 通过（Selenium + Playwright 实测） | 满足 |
+| 兼容性 | Chrome 157 + Edge 158 + Firefox 161 × 三种分辨率 9/9 通过（Selenium 真机实测） | 满足 |
 
 **综合结论**：系统在功能、性能、可靠性、安全性、可维护性五个维度达到发布标准；
-兼容性用 Selenium（Chrome/Edge）与 Playwright（Firefox）在三种分辨率下实测 9/9 通过。
+兼容性用 Selenium 驱动三种真机浏览器（Chrome 157 / Edge 158 / Firefox 161）在三种分辨率下实测 9/9 通过。
 缺陷全部关闭，无阻断级问题。
 
 ## 5. 发布结论
@@ -105,7 +105,7 @@ Chrome / Edge / Firefox × 1920×1080 / 1366×768 / 375×667 → 9/9 通过
 2. **缺陷管理工具化**：已用 GitHub Issues（https://github.com/1954-liu/convenience-service-testing）承载 issue 生命周期，后续可迁移到 Jira 或叠加标签体系；
 3. **性能基线化**：在目标部署环境用 Locust 重跑基线并作为发布门槛；压测时注意服务器连接模型（keep-alive），
    避免把客户端的端口耗尽误判为服务端错误；
-4. **兼容性视觉回归**：把 Playwright 截图比对纳入基线，捕获样式回归；
+4. **兼容性视觉回归**：把三浏览器截图比对纳入基线，捕获样式回归；
 5. **契约测试**：为模块接口建立 OpenAPI 契约，防止接口协作缺陷（如 BUG-03）再次出现。
 
 ## 六、跨数据库与并发写复测（补充）

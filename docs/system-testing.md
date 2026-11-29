@@ -5,7 +5,7 @@
 > **工具澄清**：早先版本称「本机无法安装 Locust/JMeter 与浏览器驱动」，该结论**未经实测、是错误的**。
 > 后续实际验证：Locust 2.47.0、waitress 3.0、Selenium 4.54 均可正常安装，
 > 机器上已安装 Chrome 157 与 Edge 158（Firefox 未安装）。本节数据均来自**真实工具实测**：
-> 性能用 Locust 压测，兼容性用 Selenium（Chrome/Edge）与 Playwright（Firefox）驱动真实浏览器采集。
+> 性能用 Locust 压测，兼容性用 Selenium 4.54 驱动三种真机浏览器（Chrome / Edge / Firefox）采集。
 
 ## 1. 测试范围与方法
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | 功能测试 | 端到端业务流程串测 | requests 会话模拟真实用户操作 |
 | 性能测试 | 50 / 100 / 200 并发虚拟用户 | **Locust 2.47.0** + waitress（keep-alive） |
-| 兼容性测试 | 三种浏览器 × 三种分辨率的真实渲染 | **Selenium 4.54**（Chrome/Edge）+ **Playwright 1.65**（Firefox） |
+| 兼容性测试 | 三种浏览器 × 三种分辨率的真实渲染 | **Selenium 4.54** + geckodriver 0.36（Chrome / Edge / 真机 Firefox 161.0） |
 | 安全性测试 | SQL 注入、XSS、CSRF、越权、会话 | requests 构造恶意输入 + 数据库校验 |
 
 ## 2. 功能测试（端到端）
@@ -86,12 +86,12 @@
 
 | 项 | 配置 |
 |---|---|
-| 工具 | Selenium 4.54（Chrome/Edge）+ Playwright 1.65（Firefox，自带浏览器构建） |
-| 浏览器 | Chrome 157.0.8103.79、Edge 158.0.4370.33、Firefox（Playwright 构建） |
+| 工具 | Selenium 4.54.0（Chrome 157 / Edge 158 / 真机 Firefox 161.0 + geckodriver 0.36.0） |
+| 浏览器 | Chrome 157.0.8103.79、Edge 158.0.4370.33、Firefox 161.0（均为真机安装） |
 | 分辨率 | 1920×1080、1366×768、375×667（移动端） |
 | 页面 | 首页、服务列表、登录页 |
 | 检查项 | 标题加载、关键元素可见、横向溢出（scrollWidth − innerWidth） |
-| 证据 | screenshots/（Selenium 18 张）+ screenshots-pw/（Playwright 27 张） |
+| 证据 | `reports/测试证据/screenshots/`（Selenium 27 张：3 浏览器 × 3 分辨率 × 3 页面） |
 
 ### 4.2 结果
 
@@ -106,8 +106,7 @@
 ### 4.3 关于 Firefox 的补充说明
 
 早期版本称「浏览器驱动装不了、Firefox 未覆盖」。实测结果：`winget install Mozilla.Firefox` 因需要提权未成功；
-改用 **Playwright 自带的 Firefox 构建**（`playwright install firefox`，安装到用户目录、无需管理员权限）后成功驱动，
-补齐三浏览器覆盖。
+以管理员权限安装**真机 Firefox 161.0**（安装到 `D:\firefox`），并下载 geckodriver 0.36.0 作为驱动，随后用同一套 Selenium 脚本完成三种浏览器 × 三种分辨率的 9/9 验证。（Selenium Manager 自动下载驱动需访问 GitHub，本机网络不可达，故改为本地驱动。）
 
 ## 5. 安全性测试
 

@@ -18,9 +18,11 @@ from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.edge.options import Options as EdgeOptions
+from selenium.webdriver.firefox.options import Options as FirefoxOptions
+from selenium.webdriver.firefox.service import Service as FirefoxService
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "reports" / "测试"
+OUT_DIR = ROOT / "reports" / "测试证据"
 SHOT_DIR = OUT_DIR / "screenshots"
 BASE = "http://127.0.0.1:5097"
 
@@ -39,7 +41,12 @@ PAGES = [
 BROWSERS = {
     "Chrome": (webdriver.Chrome, ChromeOptions),
     "Edge": (webdriver.Edge, EdgeOptions),
+    "Firefox": (webdriver.Firefox, FirefoxOptions),
 }
+
+# 真机 Firefox 与 geckodriver（Selenium Manager 需联网下载驱动，本机 GitHub 不可达，改用本地驱动）
+FIREFOX_BINARY = Path(r"D:\firefox\firefox.exe")
+GECKODRIVER = Path(r"D:\张洪\drivers\geckodriver\geckodriver.exe")
 
 OVERFLOW_JS = "return document.documentElement.scrollWidth - window.innerWidth;"
 
@@ -47,6 +54,12 @@ OVERFLOW_JS = "return document.documentElement.scrollWidth - window.innerWidth;"
 def make_driver(name):
     driver_cls, options_cls = BROWSERS[name]
     options = options_cls()
+    if name == "Firefox":
+        options.add_argument("-headless")
+        if FIREFOX_BINARY.exists():
+            options.binary_location = str(FIREFOX_BINARY)
+        service = FirefoxService(executable_path=str(GECKODRIVER)) if GECKODRIVER.exists() else None
+        return driver_cls(options=options, service=service) if service else driver_cls(options=options)
     for arg in ("--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
                 "--disable-extensions", "--log-level=3"):
         options.add_argument(arg)

@@ -184,5 +184,98 @@
       }
     ],
     "viewport_ok": true
+  },
+  {
+    "browser": "Firefox",
+    "viewport": "1920x1080",
+    "pages": [
+      {
+        "page": "首页",
+        "path": "/",
+        "title_ok": true,
+        "key_element_visible": true,
+        "overflow_px": 0,
+        "ok": true
+      },
+      {
+        "page": "服务列表",
+        "path": "/services/",
+        "title_ok": true,
+        "key_element_visible": true,
+        "overflow_px": 0,
+        "ok": true
+      },
+      {
+        "page": "登录页",
+        "path": "/auth/login",
+        "title_ok": true,
+        "key_element_visible": true,
+        "overflow_px": 0,
+        "ok": true
+      }
+    ],
+    "viewport_ok": true
+  },
+  {
+    "browser": "Firefox",
+    "viewport": "1366x768",
+    "pages": [
+      {
+        "page": "首页",
+        "path": "/",
+        "title_ok": true,
+        "key_element_visible": true,
+        "overflow_px": 0,
+        "ok": true
+      },
+      {
+        "page": "服务列表",
+        "path": "/services/",
+        "title_ok": true,
+        "key_element_visible": true,
+        "overflow_px": 0,
+        "ok": true
+      },
+      {
+        "page": "登录页",
+        "path": "/auth/login",
+        "title_ok": true,
+        "key_element_visible": true,
+        "overflow_px": 0,
+        "ok": true
+      }
+    ],
+    "viewport_ok": true
+  },
+  {
+    "browser": "Firefox",
+    "viewport": "375x667",
+    "pages": [
+      {
+        "page": "首页",
+        "path": "/",
+        "title_ok": true,
+        "key_element_visible": true,
+        "overflow_px": 0,
+        "ok": true
+      },
+      {
+        "page": "服务列表",
+        "path": "/services/",
+        "title_ok": true,
+        "key_element_visible": true,
+        "overflow_px": 0,
+        "ok": true
+      },
+      {
+        "page": "登录页",
+        "path": "/auth/login",
+        "title_ok": true,
+        "key_element_visible": true,
+        "overflow_px": 0,
+        "ok": true
+      }
+    ],
+    "viewport_ok": true
   }
 ]

@@ -138,7 +138,7 @@ convenience-service/
 - 并发测试：20 线程 × 10 轮抢容量 1 的时段 → 1 成功 / 19 拒绝 / 0 超卖（修复 BUG-04 后）
 - 覆盖率：全项目 86%，核心业务模块 91%~100%
 - 黑盒功能用例：27/27 通过
-- 系统测试：功能 10/10；性能 200 并发平均 6.63 ms、错误率 0%（Locust）；兼容 Chrome+Edge+Firefox 9/9（Selenium + Playwright）；安全 7/7
+- 系统测试：功能 10/10；性能 200 并发平均 6.63 ms、错误率 0%（Locust）；兼容 Chrome+Edge+Firefox 161 真机 9/9（Selenium）；安全 7/7
 - 缺陷：3 个，全部关闭（GitHub Issues #1~#4，https://github.com/1954-liu/convenience-service-testing）
 - 实验报告：10 份（`reports/软件构造实验报告/` 5 份、`reports/软件质量保证与测试实验报告/` 5 份）
 
